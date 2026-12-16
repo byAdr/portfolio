@@ -459,10 +459,6 @@ main,
     margin-bottom: clamp(36px, 5vw, 64px);
 }
 
-.salle__tete .etiquette {
-    grid-column: 1 / -1;
-}
-
 .salle__titre {
     margin: 0;
     font-family: var(--display);
@@ -697,25 +693,6 @@ main,
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 48px 24px;
-}
-
-.profil__manifeste {
-    grid-column: 1 / 8;
-    margin: 0;
-    font-family: var(--display);
-    font-weight: 500;
-    font-size: clamp(32px, 3.6vw, 54px);
-    line-height: 1.02;
-    text-transform: uppercase;
-}
-
-.profil__texte {
-    grid-column: 8 / 13;
-    color: #d8d4cc;
-}
-
-.profil__texte p {
-    margin: 0 0 16px;
 }
 
 .parcours {
@@ -1149,11 +1126,6 @@ body:has(.dossier[open]) {
 
     .piece--shinobi {
         aspect-ratio: 16 / 10;
-    }
-
-    .profil__manifeste,
-    .profil__texte {
-        grid-column: 1 / -1;
     }
 
     .parcours {

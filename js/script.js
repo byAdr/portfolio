@@ -165,23 +165,77 @@ document.querySelectorAll(".piece--b .piece__ouvrir").forEach((bouton) => {
     bouton.addEventListener("blur", arreter);
 });
 
+function transition(changement) {
+    if (!document.startViewTransition || reduit.matches) {
+        changement();
+        return Promise.resolve();
+    }
+    return document.startViewTransition(changement).finished.catch(() => {});
+}
+
+function basculer(depuis, vers, changement) {
+    depuis.style.viewTransitionName = "projet";
+    transition(() => {
+        depuis.style.viewTransitionName = "";
+        vers.style.viewTransitionName = "projet";
+        changement();
+    }).then(() => {
+        vers.style.viewTransitionName = "";
+    });
+}
+
 document.querySelectorAll("[data-dossier]").forEach((bouton) => {
     const dossier = document.getElementById(bouton.dataset.dossier);
-    bouton.addEventListener("click", () => {
-        dossier.showModal();
-        dossier.scrollTop = 0;
-        dossier.querySelectorAll("video").forEach(lire);
+    const source = bouton.querySelector(".piece__image, .piece__media");
+    const cible = dossier.querySelector(".dossier__media > *");
+    [...dossier.querySelector(".dossier__texte").children].forEach((element, index) => {
+        element.style.setProperty("--i", index);
     });
-});
 
-document.querySelectorAll(".dossier").forEach((dossier) => {
+    bouton.addEventListener("click", () => {
+        basculer(source, cible, () => {
+            dossier.showModal();
+            dossier.scrollTop = 0;
+            dossier.querySelectorAll("video").forEach(lire);
+        });
+    });
+
+    const fermer = () => {
+        if (dossier.open) {
+            basculer(cible, source, () => dossier.close());
+        }
+    };
     dossier.addEventListener("click", (evenement) => {
         if (evenement.target === dossier || evenement.target.closest("[data-fermer]")) {
-            dossier.close();
+            fermer();
         }
+    });
+    dossier.addEventListener("cancel", (evenement) => {
+        evenement.preventDefault();
+        fermer();
     });
     dossier.addEventListener("close", () => {
         dossier.querySelectorAll("video").forEach((video) => video.pause());
+    });
+
+    const media = dossier.querySelector(".dossier__media");
+    media.addEventListener("pointermove", (evenement) => {
+        if (!survol.matches || reduit.matches) {
+            return;
+        }
+        const boite = media.getBoundingClientRect();
+        const x = (evenement.clientX - boite.left) / boite.width - 0.5;
+        const y = (evenement.clientY - boite.top) / boite.height - 0.5;
+        media.querySelectorAll("img, video").forEach((element) => {
+            element.style.setProperty("--ry", `${(x * 10).toFixed(2)}deg`);
+            element.style.setProperty("--rx", `${(-y * 8).toFixed(2)}deg`);
+        });
+    });
+    media.addEventListener("pointerleave", () => {
+        media.querySelectorAll("img, video").forEach((element) => {
+            element.style.removeProperty("--ry");
+            element.style.removeProperty("--rx");
+        });
     });
 });
 

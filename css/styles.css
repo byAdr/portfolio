@@ -845,11 +845,14 @@ main,
 }
 
 .dossier__media {
+    position: sticky;
+    top: 0;
+    align-self: start;
     display: flex;
     flex-direction: column;
-    gap: 1px;
-    background: var(--champagne);
-    border-right: 1px solid var(--champagne);
+    gap: 20px;
+    padding: clamp(20px, 2.4vw, 36px);
+    perspective: 1100px;
 }
 
 .dossier__media img,
@@ -857,15 +860,69 @@ main,
     width: 100%;
     height: auto;
     background: var(--mur);
+    outline: 1px solid var(--trait-fort);
+    box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.4s var(--sortie);
 }
 
-.dossier--b .dossier__media {
-    justify-content: center;
-    background: var(--mur);
+.dossier[open] .dossier__texte > * {
+    animation: monter 0.55s var(--sortie) both;
+    animation-delay: calc(0.2s + var(--i, 0) * 45ms);
+}
+
+@keyframes monter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+}
+
+::view-transition-group(projet) {
+    animation-duration: 0.65s;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.1, 1);
+}
+
+::view-transition-image-pair(projet) {
+    perspective: 1400px;
+}
+
+::view-transition-old(projet),
+::view-transition-new(projet) {
+    backface-visibility: hidden;
+    animation-duration: 0.65s;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.1, 1);
+    animation-fill-mode: both;
+}
+
+::view-transition-old(projet) {
+    animation-name: volte-depart;
+}
+
+::view-transition-new(projet) {
+    animation-name: volte-arrivee;
+}
+
+@keyframes volte-depart {
+    to {
+        transform: rotateY(180deg);
+    }
+}
+
+@keyframes volte-arrivee {
+    from {
+        transform: rotateY(-180deg);
+    }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.4s;
 }
 
 .dossier__texte {
     padding: 72px clamp(24px, 3vw, 44px) 40px;
+    border-left: 1px solid var(--trait-fort);
     font-size: 16px;
     color: #d8d4cc;
 }
@@ -1083,12 +1140,13 @@ body:has(.dossier[open]) {
     }
 
     .dossier__media {
-        border-right: 0;
-        border-bottom: 1px solid var(--champagne);
+        position: static;
+        border-bottom: 1px solid var(--trait-fort);
     }
 
     .dossier__texte {
         padding-top: 32px;
+        border-left: 0;
     }
 }
 

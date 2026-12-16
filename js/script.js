@@ -3,7 +3,6 @@ const survol = window.matchMedia("(hover: hover) and (pointer: fine)");
 
 const fil = document.querySelector(".fil");
 const trace = fil.querySelector(".fil__trace");
-const marque = fil.querySelector(".fil__sortie");
 let segments = [];
 let longueurTotale = 0;
 let attente = false;
@@ -36,9 +35,9 @@ function construireFil() {
         const cote = salle.dataset.fil;
 
         if (cote === "fin") {
-            const titre = positionDocument(salle.querySelector(".sortie__titre"));
-            const xFin = Math.min(titre.droite + 24, document.documentElement.clientWidth - marge);
-            const yFin = titre.haut + (titre.bas - titre.haut) * 0.5;
+            const point = positionDocument(salle.querySelector(".sortie__point"));
+            const xFin = (point.gauche + point.droite) / 2;
+            const yFin = point.haut;
             points.push([xPrecedent, y], [xFin, y], [xFin, yFin]);
             return;
         }
@@ -62,9 +61,6 @@ function construireFil() {
     }
 
     trace.setAttribute("d", points.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" "));
-    const [xFin, yFin] = points[points.length - 1];
-    marque.setAttribute("x", xFin - 6);
-    marque.setAttribute("y", yFin - 6);
     dessinerFil();
 }
 
@@ -75,10 +71,10 @@ function dessinerFil() {
     }
     if (reduit.matches) {
         fil.style.setProperty("--fil-reste", 0);
-        fil.classList.add("est-fini");
         return;
     }
-    const cible = window.scrollY + window.innerHeight * 0.78;
+    const enBas = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+    const cible = enBas ? Infinity : window.scrollY + window.innerHeight * 0.78;
     let parcouru = 0;
     for (const segment of segments) {
         if (cible >= segment.y2) {
@@ -92,7 +88,6 @@ function dessinerFil() {
     }
     const reste = Math.max(0, 1 - parcouru / longueurTotale);
     fil.style.setProperty("--fil-reste", reste.toFixed(4));
-    fil.classList.toggle("est-fini", reste < 0.001);
 }
 
 function demanderDessin() {
@@ -192,6 +187,9 @@ document.querySelectorAll(".dossier").forEach((dossier) => {
 
 const infoMetro = document.querySelector("[data-metro-info]");
 const stations = [...document.querySelectorAll("button.station")];
+if (!survol.matches) {
+    infoMetro.textContent = "Touchez une station éclairée.";
+}
 const texteMetro = infoMetro.textContent;
 
 function afficherStation(station) {

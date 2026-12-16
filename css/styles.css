@@ -348,21 +348,6 @@ main,
     outline-color: var(--noir);
 }
 
-.porte--principale {
-    background: var(--champagne);
-    color: var(--noir);
-}
-
-.porte--principale::before {
-    background: var(--noir);
-}
-
-.porte--principale:hover,
-.porte--principale:focus-visible {
-    color: var(--champagne);
-    outline-color: var(--champagne);
-}
-
 .porte__haut {
     display: flex;
     align-items: center;

@@ -191,6 +191,21 @@ button {
     stroke-dashoffset: var(--fil-reste, 1);
 }
 
+.fil__fleche path {
+    fill: var(--champagne);
+    animation: inviter 1.2s ease-in-out infinite alternate;
+}
+
+.fil__fleche.est-cachee {
+    display: none;
+}
+
+@keyframes inviter {
+    to {
+        transform: translateY(5px);
+    }
+}
+
 .no-fil .fil {
     display: none;
 }
@@ -468,7 +483,7 @@ main,
     border-bottom: 1px solid var(--champagne);
 }
 
-.piece--easternet {
+.piece--spacex {
     grid-column: 1 / 7;
     grid-row: 1 / 4;
 }
@@ -478,7 +493,7 @@ main,
     grid-row: 1 / 4;
 }
 
-.piece--spacex {
+.piece--easternet {
     grid-column: 10 / 13;
     grid-row: 1 / 4;
     border-right: 0;
@@ -879,40 +894,16 @@ main,
 }
 
 ::view-transition-group(projet) {
-    animation-duration: 0.65s;
+    animation-duration: 0.55s;
     animation-timing-function: cubic-bezier(0.6, 0, 0.1, 1);
-}
-
-::view-transition-image-pair(projet) {
-    perspective: 1400px;
 }
 
 ::view-transition-old(projet),
 ::view-transition-new(projet) {
-    backface-visibility: hidden;
-    animation-duration: 0.65s;
+    height: 100%;
+    object-fit: cover;
+    animation-duration: 0.55s;
     animation-timing-function: cubic-bezier(0.6, 0, 0.1, 1);
-    animation-fill-mode: both;
-}
-
-::view-transition-old(projet) {
-    animation-name: volte-depart;
-}
-
-::view-transition-new(projet) {
-    animation-name: volte-arrivee;
-}
-
-@keyframes volte-depart {
-    to {
-        transform: rotateY(180deg);
-    }
-}
-
-@keyframes volte-arrivee {
-    from {
-        transform: rotateY(-180deg);
-    }
 }
 
 ::view-transition-old(root),
@@ -1080,7 +1071,7 @@ body:has(.dossier[open]) {
         border-bottom: 1px solid var(--champagne);
     }
 
-    .piece--easternet,
+    .piece--spacex,
     .piece--shinobi {
         grid-column: 1 / -1;
     }
@@ -1090,12 +1081,12 @@ body:has(.dossier[open]) {
         border-right: 1px solid var(--champagne);
     }
 
-    .piece--spacex,
+    .piece--easternet,
     .piece--rivals {
         border-right: 0;
     }
 
-    .piece--easternet,
+    .piece--spacex,
     .piece--shinobi {
         border-right: 0;
     }
@@ -1109,7 +1100,7 @@ body:has(.dossier[open]) {
         aspect-ratio: 4 / 3.4;
     }
 
-    .piece--easternet {
+    .piece--spacex {
         aspect-ratio: 16 / 11;
     }
 
@@ -1211,7 +1202,7 @@ body:has(.dossier[open]) {
 
     .piece--a,
     .piece--b,
-    .piece--easternet,
+    .piece--spacex,
     .piece--shinobi {
         aspect-ratio: 4 / 3.2;
     }

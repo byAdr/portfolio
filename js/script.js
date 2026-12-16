@@ -3,6 +3,7 @@ const survol = window.matchMedia("(hover: hover) and (pointer: fine)");
 
 const fil = document.querySelector(".fil");
 const trace = fil.querySelector(".fil__trace");
+const fleche = fil.querySelector(".fil__fleche");
 let segments = [];
 let longueurTotale = 0;
 let attente = false;
@@ -56,7 +57,7 @@ function construireFil() {
         const [x1, y1] = points[i - 1];
         const [x2, y2] = points[i];
         const longueur = Math.abs(x2 - x1) + Math.abs(y2 - y1);
-        segments.push({ y1, y2, longueur });
+        segments.push({ x1, y1, x2, y2, longueur });
         longueurTotale += longueur;
     }
 
@@ -71,6 +72,7 @@ function dessinerFil() {
     }
     if (reduit.matches) {
         fil.style.setProperty("--fil-reste", 0);
+        fleche.classList.add("est-cachee");
         return;
     }
     const enBas = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
@@ -88,6 +90,30 @@ function dessinerFil() {
     }
     const reste = Math.max(0, 1 - parcouru / longueurTotale);
     fil.style.setProperty("--fil-reste", reste.toFixed(4));
+    placerFleche(parcouru, enBas || reste === 0);
+}
+
+function placerFleche(distance, finie) {
+    fleche.classList.toggle("est-cachee", finie);
+    if (finie) {
+        return;
+    }
+    let restant = distance;
+    let segment = segments[0];
+    for (segment of segments) {
+        if (restant <= segment.longueur) {
+            break;
+        }
+        restant -= segment.longueur;
+    }
+    const part = segment.longueur ? Math.min(1, restant / segment.longueur) : 0;
+    const x = segment.x1 + (segment.x2 - segment.x1) * part;
+    const y = segment.y1 + (segment.y2 - segment.y1) * part;
+    let angle = 0;
+    if (segment.y1 === segment.y2) {
+        angle = segment.x2 > segment.x1 ? -90 : 90;
+    }
+    fleche.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${angle})`);
 }
 
 function demanderDessin() {

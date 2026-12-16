@@ -643,159 +643,6 @@ main,
     padding-right: 40px;
 }
 
-.metro {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(28px, 3.4vw, 44px);
-}
-
-.ligne-metro {
-    display: grid;
-    grid-template-columns: 180px minmax(0, 1fr);
-    align-items: start;
-    gap: 24px;
-}
-
-.ligne-metro__nom {
-    margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding-top: 2px;
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: 24px;
-    line-height: 1;
-    text-transform: uppercase;
-}
-
-.ligne-metro__code {
-    display: inline-grid;
-    place-items: center;
-    width: 34px;
-    height: 24px;
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--noir);
-    background: var(--champagne);
-}
-
-.ligne-metro__stations {
-    --trace: 3px solid var(--champagne);
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.ligne-metro__stations::before {
-    content: "";
-    position: absolute;
-    left: 7px;
-    right: 7px;
-    top: 7px;
-    border-top: var(--trace);
-    transform: translateY(-50%);
-}
-
-.ligne-metro--2 .ligne-metro__stations {
-    --trace: 3px solid var(--blanc);
-}
-
-.ligne-metro--3 .ligne-metro__stations {
-    --trace: 3px dashed var(--champagne);
-}
-
-.ligne-metro--4 .ligne-metro__stations {
-    --trace: 4px double var(--blanc);
-}
-
-.ligne-metro--5 .ligne-metro__stations {
-    --trace: 3px dotted var(--champagne);
-}
-
-.ligne-metro__stations li {
-    position: relative;
-    min-width: 0;
-}
-
-.station {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 0;
-    border: 0;
-    background: none;
-    font-size: 15px;
-    font-weight: 500;
-    text-align: left;
-    white-space: nowrap;
-}
-
-.ligne-metro__stations li:last-child .station {
-    align-items: flex-end;
-}
-
-.station::before {
-    content: "";
-    width: 14px;
-    height: 14px;
-    border: 3px solid var(--blanc);
-    background: var(--noir);
-    transition: background 0.2s, transform 0.25s var(--sortie);
-}
-
-button.station {
-    cursor: pointer;
-    min-height: 44px;
-}
-
-button.station::before {
-    border-color: var(--champagne);
-}
-
-button.station:hover,
-button.station:focus-visible,
-button.station[aria-pressed="true"] {
-    color: var(--champagne);
-}
-
-button.station:hover::before,
-button.station:focus-visible::before,
-button.station[aria-pressed="true"]::before {
-    background: var(--champagne);
-    transform: scale(1.25);
-}
-
-.station--libre {
-    color: var(--gris);
-    font-weight: 400;
-}
-
-.station--libre::before {
-    border-color: var(--trait-fort);
-}
-
-.metro__info {
-    margin: 0;
-    min-height: 1.6em;
-    padding-left: 204px;
-    font-family: var(--mono);
-    font-size: 13px;
-    color: var(--gris);
-}
-
-.metro__info strong {
-    color: var(--champagne);
-    font-weight: 500;
-}
-
 .profil__corps {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -1149,18 +996,6 @@ body:has(.dossier[open]) {
     .portes {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
-
-    .ligne-metro {
-        grid-template-columns: 150px minmax(0, 1fr);
-    }
-
-    .metro__info {
-        padding-left: 174px;
-    }
-
-    .station {
-        font-size: 14px;
-    }
 }
 
 @media (max-width: 860px) {
@@ -1231,51 +1066,6 @@ body:has(.dossier[open]) {
 
     .piece--shinobi {
         aspect-ratio: 16 / 10;
-    }
-
-    .ligne-metro {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
-
-    .ligne-metro__stations {
-        flex-direction: column;
-        gap: 4px;
-        padding-left: 0;
-    }
-
-    .ligne-metro__stations::before {
-        left: 7px;
-        right: auto;
-        top: 22px;
-        bottom: 22px;
-        border-top: 0;
-        border-left: var(--trace);
-        transform: translateX(-50%);
-    }
-
-    .ligne-metro--4 .ligne-metro__stations::before {
-        border-left-width: 4px;
-    }
-
-    .station,
-    .ligne-metro__stations li:last-child .station {
-        flex-direction: row;
-        align-items: center;
-        gap: 16px;
-        min-height: 44px;
-    }
-
-    .metro {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 40px 24px;
-    }
-
-    .metro__info {
-        grid-column: 1 / -1;
-        padding-left: 0;
-        order: -1;
     }
 
     .profil__manifeste,
@@ -1380,11 +1170,6 @@ body:has(.dossier[open]) {
         border-bottom: 1px solid var(--champagne);
     }
 
-    .metro {
-        grid-template-columns: 1fr;
-        gap: 32px;
-    }
-
     .sortie__liens {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -1438,5 +1223,192 @@ body:has(.dossier[open]) {
     .js [data-reveal] {
         opacity: 1;
         transform: none;
+    }
+}
+
+.constellation {
+    position: relative;
+    height: clamp(520px, 52vw, 680px);
+    border: 1px solid var(--trait);
+    background: radial-gradient(circle at 50% 50%, rgba(244, 221, 176, 0.05), transparent 65%);
+    overflow: hidden;
+    touch-action: pan-y;
+}
+
+.constellation__liens {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.constellation__liens line {
+    stroke: rgba(245, 243, 238, 0.2);
+    stroke-width: 1;
+    transition: stroke 0.25s, opacity 0.25s;
+}
+
+.constellation__astres {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.astre {
+    --taille: 10px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    padding: 0 6px 0 0;
+    border: 0;
+    background: none;
+    color: var(--gris);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: opacity 0.25s, color 0.2s;
+    will-change: transform;
+}
+
+.astre:active {
+    cursor: grabbing;
+}
+
+.astre__point {
+    flex: none;
+    width: var(--taille);
+    height: var(--taille);
+    border-radius: 50%;
+    border: 2px solid var(--blanc);
+    background: var(--noir);
+    transition: transform 0.25s var(--sortie), background 0.2s, box-shadow 0.25s;
+}
+
+.astre--projet {
+    color: var(--blanc);
+}
+
+.astre--projet .astre__point,
+.astre__point--plein {
+    border-color: var(--champagne);
+    background: var(--champagne);
+}
+
+.astre:hover .astre__point,
+.astre:focus-visible .astre__point,
+.astre.est-choisi .astre__point {
+    transform: scale(1.35);
+    box-shadow: 0 0 0 6px rgba(244, 221, 176, 0.16);
+}
+
+.astre:focus-visible {
+    outline-offset: 2px;
+}
+
+.constellation.a-un-foyer .astre {
+    opacity: 0.22;
+}
+
+.constellation.a-un-foyer .astre.est-lie,
+.constellation.a-un-foyer .astre.est-foyer {
+    opacity: 1;
+    color: var(--blanc);
+}
+
+.constellation.a-un-foyer .astre.est-foyer {
+    color: var(--champagne);
+}
+
+.constellation.a-un-foyer .constellation__liens line {
+    opacity: 0.18;
+}
+
+.constellation.a-un-foyer .constellation__liens line.est-lie {
+    opacity: 1;
+    stroke: var(--champagne);
+    stroke-width: 1.5;
+}
+
+.no-js-constellation .constellation,
+html:not(.js) .constellation {
+    height: auto;
+    padding: 24px;
+}
+
+html:not(.js) .constellation__astres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+}
+
+html:not(.js) .astre {
+    position: static;
+}
+
+.constellation__pied {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+    margin-top: 20px;
+}
+
+.constellation__legende {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--gris);
+}
+
+.constellation__legende li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.constellation__legende .astre__point {
+    --taille: 10px;
+}
+
+.constellation__info {
+    flex: 1 1 360px;
+    max-width: 640px;
+    margin: 0;
+    font-size: 15px;
+    color: var(--gris);
+    text-align: right;
+}
+
+.constellation__info strong {
+    color: var(--champagne);
+    font-weight: 600;
+}
+
+@media (max-width: 700px) {
+    .constellation {
+        height: 680px;
+    }
+
+    .astre {
+        font-size: 13px;
+        min-height: 36px;
+    }
+
+    .constellation__info {
+        text-align: left;
     }
 }

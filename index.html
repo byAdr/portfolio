@@ -167,62 +167,46 @@
         <section class="salle competences" id="competences" data-salle="S2 · Compétences" data-fil="gauche" aria-labelledby="titre-competences">
             <div class="salle__tete">
                 <p class="etiquette">Salle 02</p>
-                <h2 id="titre-competences" class="salle__titre" data-reveal>Le plan<br>des lignes</h2>
-                <p class="salle__chapo">Cinq lignes, une par domaine. Les stations éclairées mènent aux projets où la technologie a servi.</p>
+                <h2 id="titre-competences" class="salle__titre" data-reveal>La carte<br>des liaisons</h2>
+                <p class="salle__chapo">Chaque point est une technologie. Les liens suivent les associations courantes en entreprise : un langage, sa base de données, son serveur, ses outils.</p>
             </div>
 
-            <div class="metro">
-                <div class="ligne-metro ligne-metro--1" data-reveal>
-                    <h3 class="ligne-metro__nom"><span class="ligne-metro__code">L1</span>Web</h3>
-                    <ul class="ligne-metro__stations">
-                        <li><button class="station" type="button" data-projets="Labyrinthe, EasterNet, SpacEx">HTML</button></li>
-                        <li><button class="station" type="button" data-projets="Labyrinthe, EasterNet, SpacEx">CSS</button></li>
-                        <li><button class="station" type="button" data-projets="Labyrinthe, EasterNet, SpacEx">JavaScript</button></li>
-                        <li><button class="station" type="button" data-projets="SpacEx">Three.js</button></li>
-                        <li><button class="station" type="button" data-projets="SpacEx">Vite</button></li>
-                        <li><button class="station" type="button" data-projets="EasterNet">Leaflet</button></li>
-                    </ul>
-                </div>
-                <div class="ligne-metro ligne-metro--2" data-reveal>
-                    <h3 class="ligne-metro__nom"><span class="ligne-metro__code">L2</span>Langages</h3>
-                    <ul class="ligne-metro__stations">
-                        <li><button class="station" type="button" data-projets="Labyrinthe, EasterNet, SpacEx">PHP</button></li>
-                        <li><span class="station station--libre">C#</span></li>
-                        <li><span class="station station--libre">C++</span></li>
-                        <li><span class="station station--libre">Python</span></li>
-                        <li><button class="station" type="button" data-projets="Shinobi Odyssey, SCP: Site-43">Lua</button></li>
-                    </ul>
-                </div>
-                <div class="ligne-metro ligne-metro--3" data-reveal>
-                    <h3 class="ligne-metro__nom"><span class="ligne-metro__code">L3</span>Données</h3>
-                    <ul class="ligne-metro__stations">
-                        <li><button class="station" type="button" data-projets="EasterNet">SQL</button></li>
-                        <li><button class="station" type="button" data-projets="EasterNet">MariaDB</button></li>
-                        <li><span class="station station--libre">MySQL</span></li>
-                        <li><button class="station" type="button" data-projets="Labyrinthe">SQLite</button></li>
-                    </ul>
-                </div>
-                <div class="ligne-metro ligne-metro--4" data-reveal>
-                    <h3 class="ligne-metro__nom"><span class="ligne-metro__code">L4</span>Infra</h3>
-                    <ul class="ligne-metro__stations">
-                        <li><button class="station" type="button" data-projets="EasterNet">Docker</button></li>
-                        <li><button class="station" type="button" data-projets="EasterNet">nginx</button></li>
-                        <li><span class="station station--libre">Apache</span></li>
-                        <li><span class="station station--libre">Bash</span></li>
-                        <li><span class="station station--libre">PowerShell</span></li>
-                        <li><button class="station" type="button" data-projets="Labyrinthe, EasterNet, SpacEx">Git</button></li>
-                    </ul>
-                </div>
-                <div class="ligne-metro ligne-metro--5" data-reveal>
-                    <h3 class="ligne-metro__nom"><span class="ligne-metro__code">L5</span>Jeu et design</h3>
-                    <ul class="ligne-metro__stations">
-                        <li><button class="station" type="button" data-projets="Shinobi Odyssey, SCP: Site-43, Anime Rivals">Roblox Studio</button></li>
-                        <li><span class="station station--libre">Blender</span></li>
-                        <li><button class="station" type="button" data-projets="Anime Rivals">QA testing</button></li>
-                        <li><span class="station station--libre">Figma</span></li>
-                    </ul>
-                </div>
-                <p class="metro__info" aria-live="polite" data-metro-info>Survolez ou sélectionnez une station.</p>
+            <div class="constellation" data-constellation>
+                <svg class="constellation__liens" aria-hidden="true" focusable="false"></svg>
+                <ul class="constellation__astres" aria-label="Technologies">
+                    <li><button class="astre astre--projet" type="button" data-id="html" data-groupe="web" data-liens="css js php figma" data-projets="Labyrinthe, EasterNet, SpacEx"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">HTML</span></button></li>
+                    <li><button class="astre astre--projet" type="button" data-id="css" data-groupe="web" data-liens="js figma" data-projets="Labyrinthe, EasterNet, SpacEx"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">CSS</span></button></li>
+                    <li><button class="astre astre--projet" type="button" data-id="js" data-groupe="web" data-liens="three vite leaflet" data-projets="Labyrinthe, EasterNet, SpacEx"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">JavaScript</span></button></li>
+                    <li><button class="astre astre--projet" type="button" data-id="three" data-groupe="web" data-liens="vite blender" data-projets="SpacEx"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">Three.js</span></button></li>
+                    <li><button class="astre astre--projet" type="button" data-id="vite" data-groupe="web" data-liens="" data-projets="SpacEx"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">Vite</span></button></li>
+                    <li><button class="astre astre--projet" type="button" data-id="leaflet" data-groupe="web" data-liens="" data-projets="EasterNet"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">Leaflet</span></button></li>
+                    <li><button class="astre" type="button" data-id="figma" data-groupe="jeu" data-liens=""><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">Figma</span></button></li>
+                    <li><button class="astre astre--projet" type="button" data-id="php" data-groupe="langages" data-liens="sql mariadb mysql sqlite nginx apache" data-projets="Labyrinthe, EasterNet, SpacEx"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">PHP</span></button></li>
+                    <li><button class="astre" type="button" data-id="python" data-groupe="langages" data-liens="sql bash"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">Python</span></button></li>
+                    <li><button class="astre" type="button" data-id="csharp" data-groupe="langages" data-liens="cpp sql powershell"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">C#</span></button></li>
+                    <li><button class="astre" type="button" data-id="cpp" data-groupe="langages" data-liens=""><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">C++</span></button></li>
+                    <li><button class="astre astre--projet" type="button" data-id="lua" data-groupe="jeu" data-liens="roblox" data-projets="Shinobi Odyssey, SCP: Site-43"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">Lua</span></button></li>
+                    <li><button class="astre astre--projet" type="button" data-id="sql" data-groupe="donnees" data-liens="mariadb mysql sqlite" data-projets="EasterNet"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">SQL</span></button></li>
+                    <li><button class="astre astre--projet" type="button" data-id="mariadb" data-groupe="donnees" data-liens="mysql docker" data-projets="EasterNet"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">MariaDB</span></button></li>
+                    <li><button class="astre" type="button" data-id="mysql" data-groupe="donnees" data-liens=""><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">MySQL</span></button></li>
+                    <li><button class="astre astre--projet" type="button" data-id="sqlite" data-groupe="donnees" data-liens="" data-projets="Labyrinthe"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">SQLite</span></button></li>
+                    <li><button class="astre astre--projet" type="button" data-id="docker" data-groupe="infra" data-liens="nginx git bash" data-projets="EasterNet"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">Docker</span></button></li>
+                    <li><button class="astre astre--projet" type="button" data-id="nginx" data-groupe="infra" data-liens="" data-projets="EasterNet"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">nginx</span></button></li>
+                    <li><button class="astre" type="button" data-id="apache" data-groupe="infra" data-liens=""><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">Apache</span></button></li>
+                    <li><button class="astre astre--projet" type="button" data-id="git" data-groupe="infra" data-liens="bash" data-projets="Labyrinthe, EasterNet, SpacEx"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">Git</span></button></li>
+                    <li><button class="astre" type="button" data-id="bash" data-groupe="infra" data-liens="powershell"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">Bash</span></button></li>
+                    <li><button class="astre" type="button" data-id="powershell" data-groupe="infra" data-liens=""><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">PowerShell</span></button></li>
+                    <li><button class="astre astre--projet" type="button" data-id="roblox" data-groupe="jeu" data-liens="blender qa" data-projets="Shinobi Odyssey, SCP: Site-43, Anime Rivals"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">Roblox Studio</span></button></li>
+                    <li><button class="astre" type="button" data-id="blender" data-groupe="jeu" data-liens=""><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">Blender</span></button></li>
+                    <li><button class="astre astre--projet" type="button" data-id="qa" data-groupe="jeu" data-liens="" data-projets="Anime Rivals"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">QA testing</span></button></li>
+                </ul>
+            </div>
+            <div class="constellation__pied">
+                <ul class="constellation__legende" aria-label="Légende">
+                    <li><span class="astre__point astre__point--plein" aria-hidden="true"></span>Utilisé dans les projets présentés</li>
+                    <li><span class="astre__point" aria-hidden="true"></span>Pratiqué en dehors</li>
+                </ul>
+                <p class="constellation__info" aria-live="polite" data-constellation-info>Survolez une technologie pour voir ses liaisons. Les points se déplacent à la souris.</p>
             </div>
         </section>
 

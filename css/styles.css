@@ -1115,10 +1115,6 @@ body:has(.dossier[open]) {
         gap: 24px;
     }
 
-    .entree__echelle {
-        display: none;
-    }
-
     .entree__nom {
         font-size: clamp(72px, min(25vw, 15svh), 140px);
     }
@@ -1217,134 +1213,168 @@ body:has(.dossier[open]) {
     }
 }
 
-.constellation {
-    position: relative;
-    height: clamp(520px, 52vw, 680px);
-    border: 1px solid var(--trait);
-    background: radial-gradient(circle at 50% 50%, rgba(244, 221, 176, 0.05), transparent 65%);
-    overflow: hidden;
-    touch-action: pan-y;
+.filtres {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
 }
 
-.constellation__liens {
+.filtres__titre {
+    margin-right: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--gris);
+}
+
+.filtre {
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--trait-fort);
+    background: none;
+    color: var(--blanc);
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.filtre:hover {
+    border-color: var(--champagne);
+}
+
+.filtre[aria-pressed="true"] {
+    background: var(--champagne);
+    border-color: var(--champagne);
+    color: var(--noir);
+}
+
+.carte {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border: 1px solid var(--trait);
+}
+
+.carte__liens {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
+    overflow: visible;
+    pointer-events: none;
 }
 
-.constellation__liens line {
-    stroke: rgba(245, 243, 238, 0.2);
+.carte__liens path {
+    fill: none;
+    stroke: rgba(245, 243, 238, 0.14);
     stroke-width: 1;
     transition: stroke 0.25s, opacity 0.25s;
 }
 
-.constellation__astres {
+.groupe {
+    position: relative;
+    padding: 20px clamp(12px, 1.6vw, 24px) 28px;
+    border-right: 1px solid var(--trait);
+}
+
+.groupe:last-child {
+    border-right: 0;
+}
+
+.groupe__titre {
+    display: flex;
+    gap: 10px;
+    margin: 0 0 22px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gris);
+}
+
+.groupe__titre span {
+    color: var(--champagne);
+}
+
+.groupe__liste {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.astre {
-    --taille: 10px;
-    position: absolute;
-    left: 0;
-    top: 0;
-    display: flex;
+.techno {
+    position: relative;
+    display: inline-flex;
     align-items: center;
-    gap: 8px;
-    min-height: 32px;
-    padding: 0 6px 0 0;
+    gap: 10px;
+    min-height: 36px;
+    padding: 0 10px 0 0;
     border: 0;
-    background: none;
+    background: var(--noir);
     color: var(--gris);
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 500;
-    white-space: nowrap;
-    cursor: grab;
-    touch-action: none;
-    user-select: none;
-    -webkit-user-select: none;
+    text-align: left;
+    cursor: pointer;
     transition: opacity 0.25s, color 0.2s;
-    will-change: transform;
 }
 
-.astre:active {
-    cursor: grabbing;
+.techno--projet {
+    color: var(--blanc);
 }
 
-.astre__point {
+.techno__point {
     flex: none;
-    width: var(--taille);
-    height: var(--taille);
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
     border: 2px solid var(--blanc);
     background: var(--noir);
     transition: transform 0.25s var(--sortie), background 0.2s, box-shadow 0.25s;
 }
 
-.astre--projet {
-    color: var(--blanc);
-}
-
-.astre--projet .astre__point,
-.astre__point--plein {
+.techno--projet .techno__point,
+.techno__point--plein {
     border-color: var(--champagne);
     background: var(--champagne);
 }
 
-.astre:hover .astre__point,
-.astre:focus-visible .astre__point,
-.astre.est-choisi .astre__point {
-    transform: scale(1.35);
-    box-shadow: 0 0 0 6px rgba(244, 221, 176, 0.16);
+.techno:hover .techno__point,
+.techno:focus-visible .techno__point,
+.techno.est-choisi .techno__point {
+    transform: scale(1.5);
+    box-shadow: 0 0 0 5px rgba(244, 221, 176, 0.16);
 }
 
-.astre:focus-visible {
-    outline-offset: 2px;
+.carte.a-un-foyer .techno {
+    opacity: 0.25;
 }
 
-.constellation.a-un-foyer .astre {
-    opacity: 0.22;
-}
-
-.constellation.a-un-foyer .astre.est-lie,
-.constellation.a-un-foyer .astre.est-foyer {
+.carte.a-un-foyer .techno.est-allume {
     opacity: 1;
     color: var(--blanc);
 }
 
-.constellation.a-un-foyer .astre.est-foyer {
+.carte.a-un-foyer .techno.est-foyer {
     color: var(--champagne);
 }
 
-.constellation.a-un-foyer .constellation__liens line {
-    opacity: 0.18;
+.carte.a-un-foyer .carte__liens path {
+    opacity: 0.3;
 }
 
-.constellation.a-un-foyer .constellation__liens line.est-lie {
+.carte.a-un-foyer .carte__liens path.est-allume {
     opacity: 1;
     stroke: var(--champagne);
     stroke-width: 1.5;
 }
 
-.no-js-constellation .constellation,
-html:not(.js) .constellation {
-    height: auto;
-    padding: 24px;
-}
-
-html:not(.js) .constellation__astres {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 24px;
-}
-
-html:not(.js) .astre {
-    position: static;
-}
-
-.constellation__pied {
+.carte__pied {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -1353,7 +1383,7 @@ html:not(.js) .astre {
     margin-top: 20px;
 }
 
-.constellation__legende {
+.carte__legende {
     display: flex;
     flex-wrap: wrap;
     gap: 10px 28px;
@@ -1365,41 +1395,57 @@ html:not(.js) .astre {
     color: var(--gris);
 }
 
-.constellation__legende li {
+.carte__legende li {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.constellation__legende .astre__point {
-    --taille: 10px;
-}
-
-.constellation__info {
+.carte__info {
     flex: 1 1 360px;
     max-width: 640px;
+    min-height: 3em;
     margin: 0;
     font-size: 15px;
     color: var(--gris);
     text-align: right;
 }
 
-.constellation__info strong {
+.carte__info strong {
     color: var(--champagne);
     font-weight: 600;
 }
 
-@media (max-width: 700px) {
-    .constellation {
-        height: 680px;
+@media (max-width: 900px) {
+    .carte {
+        grid-template-columns: 1fr;
     }
 
-    .astre {
-        font-size: 13px;
-        min-height: 36px;
+    .carte__liens {
+        display: none;
     }
 
-    .constellation__info {
+    .groupe {
+        padding: 16px 16px 18px;
+        border-right: 0;
+        border-bottom: 1px solid var(--trait);
+    }
+
+    .groupe:last-child {
+        border-bottom: 0;
+    }
+
+    .groupe__titre {
+        margin-bottom: 12px;
+    }
+
+    .groupe__liste {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px 18px;
+    }
+
+    .carte__info {
         text-align: left;
     }
 }

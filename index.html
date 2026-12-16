@@ -12,12 +12,12 @@
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:title" content="André Pereira — Développeur Full-Stack">
-    <meta property="og:description" content="Il y a toujours une sortie. Six projets, du web au jeu vidéo.">
+    <meta property="og:description" content="Ça marche ? Je le casse quand même. Six projets, du web au jeu vidéo.">
     <meta property="og:url" content="https://portfolio.apereira.dev/">
     <meta property="og:image" content="https://portfolio.apereira.dev/assets/media/og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="André Pereira, développeur Full-Stack. Il y a toujours une sortie.">
+    <meta property="og:image:alt" content="André Pereira, développeur Full-Stack.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@GoldPlayer_Dev">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -63,7 +63,6 @@
         <section class="entree" id="entree" data-salle="A0 · Entrée" data-fil="gauche" aria-labelledby="titre-entree">
             <div class="entree__haut">
                 <p class="etiquette">Plan n°01 — Entrée</p>
-                <p class="etiquette entree__echelle">Échelle 1:1</p>
             </div>
             <div class="entree__titre">
                 <p class="entree__metier">Développeur Full-Stack</p>
@@ -74,7 +73,7 @@
             </div>
             <div class="entree__bas">
                 <div class="entree__texte">
-                    <p class="entree__accroche">Il y a toujours une <em>sortie.</em></p>
+                    <p class="entree__accroche">Ça marche ? Je le casse <em>quand&nbsp;même.</em></p>
                     <p class="entree__intro">Étudiant en BTS SIO, je construis des applications web, des serveurs qui tiennent sous les attaques et des jeux joués des millions de fois.</p>
                 </div>
                 <nav class="portes" aria-label="Contact">
@@ -167,53 +166,86 @@
         <section class="salle competences" id="competences" data-salle="S2 · Compétences" data-fil="gauche" aria-labelledby="titre-competences">
             <div class="salle__tete">
                 <p class="etiquette">Salle 02</p>
-                <h2 id="titre-competences" class="salle__titre" data-reveal>La carte<br>des liaisons</h2>
-                <p class="salle__chapo">Chaque point est une technologie. Les liens suivent les associations courantes en entreprise : un langage, sa base de données, son serveur, ses outils.</p>
+                <h2 id="titre-competences" class="salle__titre" data-reveal>Avec quoi<br>je construis</h2>
+                <p class="salle__chapo">Rangées par usage, de l'écran au serveur. Chaque trait relie deux outils qu'on emploie ensemble en entreprise.</p>
             </div>
 
-            <div class="constellation" data-constellation>
-                <svg class="constellation__liens" aria-hidden="true" focusable="false"></svg>
-                <ul class="constellation__astres" aria-label="Technologies">
-                    <li><button class="astre astre--projet" type="button" data-id="html" data-groupe="web" data-liens="css js php figma" data-projets="Labyrinthe, EasterNet, SpacEx"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">HTML</span></button></li>
-                    <li><button class="astre astre--projet" type="button" data-id="css" data-groupe="web" data-liens="js figma" data-projets="Labyrinthe, EasterNet, SpacEx"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">CSS</span></button></li>
-                    <li><button class="astre astre--projet" type="button" data-id="js" data-groupe="web" data-liens="three vite leaflet" data-projets="Labyrinthe, EasterNet, SpacEx"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">JavaScript</span></button></li>
-                    <li><button class="astre astre--projet" type="button" data-id="three" data-groupe="web" data-liens="vite blender" data-projets="SpacEx"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">Three.js</span></button></li>
-                    <li><button class="astre astre--projet" type="button" data-id="vite" data-groupe="web" data-liens="" data-projets="SpacEx"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">Vite</span></button></li>
-                    <li><button class="astre astre--projet" type="button" data-id="leaflet" data-groupe="web" data-liens="" data-projets="EasterNet"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">Leaflet</span></button></li>
-                    <li><button class="astre" type="button" data-id="figma" data-groupe="jeu" data-liens=""><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">Figma</span></button></li>
-                    <li><button class="astre astre--projet" type="button" data-id="php" data-groupe="langages" data-liens="sql mariadb mysql sqlite nginx apache" data-projets="Labyrinthe, EasterNet, SpacEx"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">PHP</span></button></li>
-                    <li><button class="astre" type="button" data-id="python" data-groupe="langages" data-liens="sql bash"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">Python</span></button></li>
-                    <li><button class="astre" type="button" data-id="csharp" data-groupe="langages" data-liens="cpp sql powershell"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">C#</span></button></li>
-                    <li><button class="astre" type="button" data-id="cpp" data-groupe="langages" data-liens=""><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">C++</span></button></li>
-                    <li><button class="astre astre--projet" type="button" data-id="lua" data-groupe="jeu" data-liens="roblox" data-projets="Shinobi Odyssey, SCP: Site-43"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">Lua</span></button></li>
-                    <li><button class="astre astre--projet" type="button" data-id="sql" data-groupe="donnees" data-liens="mariadb mysql sqlite" data-projets="EasterNet"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">SQL</span></button></li>
-                    <li><button class="astre astre--projet" type="button" data-id="mariadb" data-groupe="donnees" data-liens="mysql docker" data-projets="EasterNet"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">MariaDB</span></button></li>
-                    <li><button class="astre" type="button" data-id="mysql" data-groupe="donnees" data-liens=""><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">MySQL</span></button></li>
-                    <li><button class="astre astre--projet" type="button" data-id="sqlite" data-groupe="donnees" data-liens="" data-projets="Labyrinthe"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">SQLite</span></button></li>
-                    <li><button class="astre astre--projet" type="button" data-id="docker" data-groupe="infra" data-liens="nginx git bash" data-projets="EasterNet"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">Docker</span></button></li>
-                    <li><button class="astre astre--projet" type="button" data-id="nginx" data-groupe="infra" data-liens="" data-projets="EasterNet"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">nginx</span></button></li>
-                    <li><button class="astre" type="button" data-id="apache" data-groupe="infra" data-liens=""><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">Apache</span></button></li>
-                    <li><button class="astre astre--projet" type="button" data-id="git" data-groupe="infra" data-liens="bash" data-projets="Labyrinthe, EasterNet, SpacEx"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">Git</span></button></li>
-                    <li><button class="astre" type="button" data-id="bash" data-groupe="infra" data-liens="powershell"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">Bash</span></button></li>
-                    <li><button class="astre" type="button" data-id="powershell" data-groupe="infra" data-liens=""><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">PowerShell</span></button></li>
-                    <li><button class="astre astre--projet" type="button" data-id="roblox" data-groupe="jeu" data-liens="blender qa" data-projets="Shinobi Odyssey, SCP: Site-43, Anime Rivals"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">Roblox Studio</span></button></li>
-                    <li><button class="astre" type="button" data-id="blender" data-groupe="jeu" data-liens=""><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">Blender</span></button></li>
-                    <li><button class="astre astre--projet" type="button" data-id="qa" data-groupe="jeu" data-liens="" data-projets="Anime Rivals"><span class="astre__point" aria-hidden="true"></span><span class="astre__nom">QA testing</span></button></li>
-                </ul>
+            <div class="filtres" role="group" aria-label="Filtrer par projet">
+                <span class="filtres__titre">Voir par projet</span>
+                <button class="filtre" type="button" data-filtre="" aria-pressed="true">Tout</button>
+                <button class="filtre" type="button" data-filtre="Labyrinthe" aria-pressed="false">Labyrinthe</button>
+                <button class="filtre" type="button" data-filtre="EasterNet" aria-pressed="false">EasterNet</button>
+                <button class="filtre" type="button" data-filtre="SpacEx" aria-pressed="false">SpacEx</button>
+                <button class="filtre" type="button" data-filtre="Shinobi Odyssey" aria-pressed="false">Shinobi Odyssey</button>
+                <button class="filtre" type="button" data-filtre="SCP: Site-43" aria-pressed="false">SCP: Site-43</button>
+                <button class="filtre" type="button" data-filtre="Anime Rivals" aria-pressed="false">Anime Rivals</button>
             </div>
-            <div class="constellation__pied">
-                <ul class="constellation__legende" aria-label="Légende">
-                    <li><span class="astre__point astre__point--plein" aria-hidden="true"></span>Utilisé dans les projets présentés</li>
-                    <li><span class="astre__point" aria-hidden="true"></span>Pratiqué en dehors</li>
+            <div class="carte" data-carte>
+                <svg class="carte__liens" aria-hidden="true" focusable="false"></svg>
+                <div class="groupe">
+                    <h3 class="groupe__titre"><span>01</span>Interface</h3>
+                    <ul class="groupe__liste">
+                        <li><button class="techno techno--projet" type="button" data-id="html" data-liens="css js php figma" data-projets="Labyrinthe, EasterNet, SpacEx"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">HTML</span></button></li>
+                        <li><button class="techno techno--projet" type="button" data-id="css" data-liens="js figma" data-projets="Labyrinthe, EasterNet, SpacEx"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">CSS</span></button></li>
+                        <li><button class="techno techno--projet" type="button" data-id="js" data-liens="three vite leaflet" data-projets="Labyrinthe, EasterNet, SpacEx"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">JavaScript</span></button></li>
+                        <li><button class="techno techno--projet" type="button" data-id="three" data-liens="vite blender" data-projets="SpacEx"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">Three.js</span></button></li>
+                        <li><button class="techno techno--projet" type="button" data-id="vite" data-liens="" data-projets="SpacEx"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">Vite</span></button></li>
+                        <li><button class="techno techno--projet" type="button" data-id="leaflet" data-liens="" data-projets="EasterNet"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">Leaflet</span></button></li>
+                        <li><button class="techno" type="button" data-id="figma" data-liens=""><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">Figma</span></button></li>
+                    </ul>
+                </div>
+                <div class="groupe">
+                    <h3 class="groupe__titre"><span>02</span>Langages</h3>
+                    <ul class="groupe__liste">
+                        <li><button class="techno techno--projet" type="button" data-id="php" data-liens="sql mariadb mysql sqlite nginx apache" data-projets="Labyrinthe, EasterNet, SpacEx"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">PHP</span></button></li>
+                        <li><button class="techno" type="button" data-id="python" data-liens="sql bash"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">Python</span></button></li>
+                        <li><button class="techno" type="button" data-id="csharp" data-liens="cpp sql powershell"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">C#</span></button></li>
+                        <li><button class="techno" type="button" data-id="cpp" data-liens=""><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">C++</span></button></li>
+                    </ul>
+                </div>
+                <div class="groupe">
+                    <h3 class="groupe__titre"><span>03</span>Données</h3>
+                    <ul class="groupe__liste">
+                        <li><button class="techno techno--projet" type="button" data-id="sql" data-liens="mariadb mysql sqlite" data-projets="EasterNet"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">SQL</span></button></li>
+                        <li><button class="techno techno--projet" type="button" data-id="mariadb" data-liens="mysql docker" data-projets="EasterNet"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">MariaDB</span></button></li>
+                        <li><button class="techno" type="button" data-id="mysql" data-liens=""><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">MySQL</span></button></li>
+                        <li><button class="techno techno--projet" type="button" data-id="sqlite" data-liens="" data-projets="Labyrinthe"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">SQLite</span></button></li>
+                    </ul>
+                </div>
+                <div class="groupe">
+                    <h3 class="groupe__titre"><span>04</span>Infra &amp; outils</h3>
+                    <ul class="groupe__liste">
+                        <li><button class="techno techno--projet" type="button" data-id="docker" data-liens="nginx git bash" data-projets="EasterNet"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">Docker</span></button></li>
+                        <li><button class="techno techno--projet" type="button" data-id="nginx" data-liens="" data-projets="EasterNet"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">nginx</span></button></li>
+                        <li><button class="techno" type="button" data-id="apache" data-liens=""><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">Apache</span></button></li>
+                        <li><button class="techno techno--projet" type="button" data-id="git" data-liens="bash" data-projets="Labyrinthe, EasterNet, SpacEx"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">Git</span></button></li>
+                        <li><button class="techno" type="button" data-id="bash" data-liens="powershell"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">Bash</span></button></li>
+                        <li><button class="techno" type="button" data-id="powershell" data-liens=""><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">PowerShell</span></button></li>
+                    </ul>
+                </div>
+                <div class="groupe">
+                    <h3 class="groupe__titre"><span>05</span>Jeu vidéo</h3>
+                    <ul class="groupe__liste">
+                        <li><button class="techno techno--projet" type="button" data-id="lua" data-liens="roblox" data-projets="Shinobi Odyssey, SCP: Site-43"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">Lua</span></button></li>
+                        <li><button class="techno techno--projet" type="button" data-id="roblox" data-liens="blender qa" data-projets="Shinobi Odyssey, SCP: Site-43, Anime Rivals"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">Roblox Studio</span></button></li>
+                        <li><button class="techno" type="button" data-id="blender" data-liens=""><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">Blender</span></button></li>
+                        <li><button class="techno techno--projet" type="button" data-id="qa" data-liens="" data-projets="Anime Rivals"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">QA testing</span></button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="carte__pied">
+                <ul class="carte__legende" aria-label="Légende">
+                    <li><span class="techno__point techno__point--plein" aria-hidden="true"></span>Utilisé dans les projets présentés</li>
+                    <li><span class="techno__point" aria-hidden="true"></span>Pratiqué en dehors</li>
                 </ul>
-                <p class="constellation__info" aria-live="polite" data-constellation-info>Survolez une technologie pour voir ses liaisons. Les points se déplacent à la souris.</p>
+                <p class="carte__info" aria-live="polite" data-carte-info>Choisissez un projet, ou survolez une technologie pour voir avec quoi elle travaille.</p>
             </div>
         </section>
 
         <section class="salle profil" id="profil" data-salle="S3 · Profil" data-fil="droite" aria-labelledby="titre-profil">
             <div class="salle__tete">
                 <p class="etiquette">Salle 03</p>
-                <h2 id="titre-profil" class="salle__titre" data-reveal>Qui tient<br>le plan</h2>
+                <h2 id="titre-profil" class="salle__titre" data-reveal>Derrière<br>l'écran</h2>
             </div>
             <div class="profil__corps">
                 <p class="profil__manifeste" data-reveal>Je suis arrivé au code par le jeu vidéo : tester, casser, recommencer. Je garde la même méthode pour le web.</p>

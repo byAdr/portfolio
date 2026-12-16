@@ -582,8 +582,7 @@ main,
     object-fit: cover;
     object-position: top left;
     aspect-ratio: 16 / 10;
-    filter: grayscale(1) contrast(1.05) brightness(0.85);
-    transition: filter 0.45s var(--sortie), transform 0.6s var(--sortie);
+    transition: transform 0.6s var(--sortie);
 }
 
 .piece--labyrinthe .piece__image {
@@ -592,7 +591,6 @@ main,
 
 .piece__ouvrir:hover .piece__image,
 .piece__ouvrir:focus-visible .piece__image {
-    filter: none;
     transform: scale(1.02);
 }
 
@@ -1199,11 +1197,6 @@ body:has(.dossier[open]) {
     }
 }
 
-@media (hover: none) {
-    .piece__image {
-        filter: none;
-    }
-}
 
 @media (prefers-reduced-motion: reduce) {
     html {

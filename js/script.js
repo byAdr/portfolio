@@ -391,3 +391,45 @@ document.querySelectorAll("[data-filtre]").forEach((bouton, _, boutons) => {
 new ResizeObserver(tracerLiens).observe(carte);
 document.fonts.ready.then(tracerLiens);
 appliquer();
+
+const racine = document.documentElement.style;
+let lumiereX = window.innerWidth * 0.7;
+let lumiereY = window.innerHeight * 0.3;
+let visee = [lumiereX, lumiereY];
+let lumiereAttente = false;
+
+function eclairerSol() {
+    lumiereAttente = false;
+    if (!survol.matches) {
+        visee = [window.innerWidth * (0.5 + Math.sin(window.scrollY / 500) * 0.3), window.innerHeight * 0.35];
+    }
+    const lissage = reduit.matches ? 1 : 0.12;
+    lumiereX += (visee[0] - lumiereX) * lissage;
+    lumiereY += (visee[1] - lumiereY) * lissage;
+    const dx = lumiereX / window.innerWidth - 0.5;
+    const dy = lumiereY / window.innerHeight - 0.5;
+    racine.setProperty("--lx", `${lumiereX.toFixed(0)}px`);
+    racine.setProperty("--ly", `${lumiereY.toFixed(0)}px`);
+    racine.setProperty("--ox", `${(-dx * 60).toFixed(1)}px`);
+    racine.setProperty("--oy", `${(12 - dy * 60).toFixed(1)}px`);
+    if (Math.abs(visee[0] - lumiereX) > 0.5 || Math.abs(visee[1] - lumiereY) > 0.5) {
+        demanderLumiere();
+    }
+}
+
+function demanderLumiere() {
+    if (!lumiereAttente) {
+        lumiereAttente = true;
+        requestAnimationFrame(eclairerSol);
+    }
+}
+
+window.addEventListener("pointermove", (evenement) => {
+    if (survol.matches && evenement.pointerType === "mouse") {
+        visee = [evenement.clientX, evenement.clientY];
+        demanderLumiere();
+    }
+}, { passive: true });
+window.addEventListener("scroll", demanderLumiere, { passive: true });
+window.addEventListener("resize", demanderLumiere);
+eclairerSol();

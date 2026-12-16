@@ -63,10 +63,49 @@ body {
     position: relative;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
+}
+
+.sol,
+.lumiere {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.sol {
     background-image:
-        linear-gradient(var(--grille, rgba(245, 243, 238, 0.035)) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grille, rgba(245, 243, 238, 0.035)) 1px, transparent 1px);
-    background-size: 48px 48px;
+        linear-gradient(rgba(245, 243, 238, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 243, 238, 0.1) 1px, transparent 1px),
+        linear-gradient(rgba(245, 243, 238, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 243, 238, 0.05) 1px, transparent 1px);
+    background-size: 240px 240px, 240px 240px, 48px 48px, 48px 48px;
+}
+
+.lumiere {
+    background-image:
+        radial-gradient(460px circle at var(--lx, 70%) var(--ly, 30%), rgba(244, 221, 176, 0.1), transparent 70%),
+        linear-gradient(rgba(244, 221, 176, 0.45) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244, 221, 176, 0.45) 1px, transparent 1px);
+    background-size: auto, 48px 48px, 48px 48px;
+    -webkit-mask: radial-gradient(380px circle at var(--lx, 70%) var(--ly, 30%), #000, transparent 75%);
+    mask: radial-gradient(380px circle at var(--lx, 70%) var(--ly, 30%), #000, transparent 75%);
+}
+
+.entree__nom,
+.entree__accroche,
+.salle__titre,
+.sortie__titre {
+    text-shadow:
+        var(--ox, 0px) var(--oy, 20px) var(--flou, 28px) #000,
+        calc(var(--ox, 0px) * 0.5) calc(var(--oy, 20px) * 0.5) 10px rgba(0, 0, 0, 0.95);
+}
+
+.portes,
+.plan,
+.carte {
+    background: var(--noir);
+    box-shadow: var(--ox, 0px) calc(var(--oy, 20px) * 1.6) calc(var(--flou, 28px) * 3) rgba(0, 0, 0, 0.95);
 }
 
 img,

@@ -42,3 +42,4 @@ Chaque projet a deux blocs dans `index.html` : sa pièce dans `.plan` (le bouton
 - Polices : Big Shoulders Display, Archivo, JetBrains Mono (Google Fonts, SIL Open Font License).
 - Visuels : captures des projets d'André Pereira (dépôts Labyrinthe, Hackathon-Lapin, SpacEx) et des jeux présentés.
 - Les captures de Mission SpacEx montrent des modèles 3D sous licence Creative Commons, crédités dans le dépôt SpacEx : « Low Poly Earth » de Konstantin Keller (CC BY 4.0) et « Lo_poly_Spaceship_01 » de Liz Reddington (CC BY 3.0).
+- Logos LinkedIn, GitHub et X : [Simple Icons](https://simpleicons.org) (CC0 1.0). Les marques restent la propriété de leurs détenteurs.

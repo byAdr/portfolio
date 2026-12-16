@@ -996,11 +996,6 @@ button.station[aria-pressed="true"]::before {
     transition: background 0.2s, color 0.2s;
 }
 
-.dossier__fermer span {
-    font-size: 20px;
-    line-height: 1;
-}
-
 .dossier__fermer:hover {
     background: var(--champagne);
     color: var(--noir);

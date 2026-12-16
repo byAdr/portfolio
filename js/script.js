@@ -7,6 +7,7 @@ const fleche = fil.querySelector(".fil__fleche");
 let segments = [];
 let longueurTotale = 0;
 let attente = false;
+let affiche = null;
 
 function positionDocument(element) {
     const rect = element.getBoundingClientRect();
@@ -57,7 +58,17 @@ function construireFil() {
         const [x1, y1] = points[i - 1];
         const [x2, y2] = points[i];
         const longueur = Math.abs(x2 - x1) + Math.abs(y2 - y1);
-        segments.push({ x1, y1, x2, y2, longueur });
+        const segment = { x1, y1, x2, y2, longueur, debut: y1, fin: y2 };
+        const precedent = segments.at(-1);
+        if (y1 === y2 && longueur > 0) {
+            const vertical = precedent && precedent.y1 !== precedent.y2 ? precedent : null;
+            const fenetre = Math.min(longueur * 0.6, vertical ? (vertical.y2 - vertical.y1) * 0.7 : window.innerHeight * 0.3);
+            segment.debut = y1 - fenetre;
+            if (vertical) {
+                vertical.fin = segment.debut;
+            }
+        }
+        segments.push(segment);
         longueurTotale += longueur;
     }
 
@@ -79,18 +90,22 @@ function dessinerFil() {
     const cible = enBas ? Infinity : window.scrollY + window.innerHeight * 0.78;
     let parcouru = 0;
     for (const segment of segments) {
-        if (cible >= segment.y2) {
-            parcouru += segment.longueur;
-        } else if (segment.y1 !== segment.y2 && cible > segment.y1) {
-            parcouru += cible - segment.y1;
-            break;
-        } else {
+        const duree = Math.max(1, segment.fin - segment.debut);
+        const part = Math.min(1, Math.max(0, (cible - segment.debut) / duree));
+        parcouru += segment.longueur * part;
+        if (part < 1) {
             break;
         }
     }
-    const reste = Math.max(0, 1 - parcouru / longueurTotale);
+    affiche = affiche === null ? parcouru : affiche + (parcouru - affiche) * 0.2;
+    if (Math.abs(parcouru - affiche) < 0.5) {
+        affiche = parcouru;
+    } else {
+        demanderDessin();
+    }
+    const reste = Math.max(0, 1 - affiche / longueurTotale);
     fil.style.setProperty("--fil-reste", reste.toFixed(4));
-    placerFleche(parcouru, enBas || reste === 0);
+    placerFleche(affiche, reste === 0);
 }
 
 function placerFleche(distance, finie) {

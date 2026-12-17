@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio 3D · trois concepts</title>
+<meta name="claude:search" content="Trois maquettes animées d'un portfolio sombre de développeur, à comparer avec des onglets : un essaim de particules 3D qui change de forme au défilement, un nom en relief 3D suivi d'un carrousel cylindrique de projets, et un vol en profondeur à travers la page. Noir, blanc et champagne, ouverture animée, cartes qui apparaissent en 3D.">
+<link rel="stylesheet" href="commun.css">
+<style>
+html,body{height:100%}
+body{display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+.barre{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px clamp(12px,3vw,40px);border-bottom:1px solid var(--trait);background:var(--noir);z-index:2}
+.barre button{min-height:44px;padding:0 14px;border:1px solid var(--trait-fort);background:none;color:var(--blanc);font:600 14px var(--texte);cursor:pointer}
+.barre button[aria-pressed=true]{background:var(--champ);border-color:var(--champ);color:var(--noir)}
+.barre button:focus-visible{outline:2px solid var(--champ);outline-offset:2px}
+.barre .rejouer{margin-left:auto}
+.note{flex-basis:100%;margin:2px 0 0;color:var(--gris);font-size:14px;line-height:1.4}
+.note strong{color:var(--blanc)}
+iframe{width:100%;height:100%;border:0;display:block;background:var(--noir)}
+@media(max-width:560px){.barre{gap:6px;flex-wrap:nowrap;overflow-x:auto}.barre button{flex:none;padding:0 10px;font-size:13px}.note,.long{display:none}}
+</style>
+</head>
+<body>
+<nav class="barre" aria-label="Choisir une maquette">
+  <button type="button" data-m="a" aria-pressed="true">A · Essaim</button>
+  <button type="button" data-m="b" aria-pressed="false">B · Monolithe</button>
+  <button type="button" data-m="c" aria-pressed="false">C · Profondeur</button>
+  <button type="button" class="rejouer" data-rejouer aria-label="Rejouer l'ouverture">↻<span class="long"> Rejouer l'ouverture</span></button>
+  <p class="note" data-note></p>
+</nav>
+<iframe data-cadre title="Maquette" src="a.html"></iframe>
+<script>
+{
+const notes = {
+    a: "<strong>Essaim.</strong> Plus de 20 000 particules champagne en WebGL. À l'ouverture elles s'assemblent en nœud 3D, puis changent de forme à chaque section : globe pour les projets, double hélice pour les compétences, anneau pour la sortie. Cartes qui se déplient en 3D.",
+    b: "<strong>Monolithe.</strong> Le nom en relief 3D, qui pivote avec la souris puis s'envole au défilement. Les projets tournent sur un cylindre 3D piloté par le scroll, les compétences sur deux anneaux en sens inverse.",
+    c: "<strong>Profondeur.</strong> Pas de page qui défile : on avance dans l'espace. Chaque projet arrive du fond, la poussière s'étire en traînées quand on va vite, les compétences passent autour de soi."
+};
+const cadre = document.querySelector("[data-cadre]");
+const note = document.querySelector("[data-note]");
+const boutons = [...document.querySelectorAll("[data-m]")];
+function choisir(m, charger) {
+    if (!notes[m]) m = "a";
+    boutons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.m === m)));
+    note.innerHTML = notes[m];
+    if (charger) cadre.src = m + ".html";
+}
+boutons.forEach((b) => b.addEventListener("click", () => {
+    if (location.hash !== "#" + b.dataset.m) location.hash = b.dataset.m;
+    else choisir(b.dataset.m, true);
+}));
+addEventListener("hashchange", () => choisir(location.hash.slice(1), true));
+document.querySelector("[data-rejouer]").addEventListener("click", () => cadre.contentWindow.location.reload());
+const depart = location.hash.slice(1);
+choisir(depart, depart && depart !== "a");
+}
+</script>
+</body>
+</html>

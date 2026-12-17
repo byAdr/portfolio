@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C · Profondeur</title>
+<link rel="stylesheet" href="commun.css">
+<style>
+html{scroll-snap-type:y proximity}
+.intro{clip-path:none;transition:opacity .9s var(--sortie),transform 1.1s cubic-bezier(.7,0,.2,1)}
+.intro.sort{clip-path:none;opacity:0;transform:scale(2.6)}
+.intro__trait{width:14px;height:14px;border-radius:50%;background:none;border:1px solid var(--champ);transform:scale(calc(1 + var(--p,0) * 5));transform-origin:center}
+.intro__compte{font-size:clamp(48px,9vw,110px)}
+.voyage{position:relative}
+.ancre{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start}
+.camera{position:sticky;top:0;height:100svh;overflow:hidden;perspective:900px;perspective-origin:50% 50%}
+.poussiere{position:absolute;inset:0;width:100%;height:100%}
+.objet{position:absolute;left:50%;top:50%;will-change:transform,opacity;visibility:hidden}
+.objet>*{transform:translate(-50%,-50%)}
+.hero{width:min(1200px,92vw);text-align:center}
+.hero h1{margin:0;font:900 clamp(80px,18vw,240px)/.82 var(--display);text-transform:uppercase}
+.metier{margin:0 0 14px;font:500 14px var(--mono);color:var(--champ)}
+.accroche{margin:22px auto 0;font:700 clamp(24px,3.4vw,42px)/1.02 var(--display);text-transform:uppercase}
+.accroche em{font-style:normal;color:var(--champ)}
+.indice{margin:26px 0 0;font:500 13px var(--mono);color:var(--gris)}
+.titre{margin:0;white-space:nowrap;font:900 clamp(64px,13vw,190px)/.84 var(--display);text-transform:uppercase;text-align:center}
+.titre small{display:block;margin-bottom:12px;font:500 13px var(--mono);color:var(--champ);text-transform:none}
+.objet .carte{width:min(500px,80vw);opacity:1;transform:translate(-50%,-50%)}
+.mot{font:800 clamp(30px,4.5vw,64px)/1 var(--display);text-transform:uppercase;white-space:nowrap}
+.mot--c{color:var(--champ)}
+.fin{text-align:center;width:min(900px,92vw)}
+.fin h2{margin:0;font:900 clamp(90px,22vw,300px)/.8 var(--display);text-transform:uppercase}
+.fin p{margin:16px 0 28px;color:var(--gris)}
+.hud{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(16px,3.5svh,34px);display:flex;justify-content:space-between;gap:16px;font:500 12px var(--mono);color:var(--gris);pointer-events:none;opacity:0;transition:opacity 1s .8s}
+html.pret .hud{opacity:1}
+.hud b{color:var(--blanc);font-weight:500;font-variant-numeric:tabular-nums}
+.jauge{position:absolute;right:calc(var(--pad) / 2.4);top:22%;bottom:22%;width:1px;background:var(--trait)}
+.jauge i{position:absolute;inset:0;background:var(--champ);transform:scaleY(var(--p,0));transform-origin:top}
+</style>
+</head>
+<body>
+<div class="intro" data-intro><span class="intro__compte" data-compte>000</span><span class="intro__trait" data-trait></span><span class="intro__nom">Mise en orbite</span></div>
+<header class="entete"><a href="#haut">André Pereira</a><nav><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></nav></header>
+<div class="voyage" data-voyage>
+  <div class="camera" data-camera>
+    <canvas class="poussiere" data-poussiere aria-hidden="true"></canvas>
+    <div class="objet" data-z="0" data-nom="Entrée">
+      <div class="hero">
+        <p class="metier">Développeur Full-Stack</p>
+        <h1>André<br>Pereira</h1>
+        <p class="accroche">Ça marche ? Je le casse <em>quand&nbsp;même.</em></p>
+        <p class="indice">Faites défiler pour avancer</p>
+      </div>
+    </div>
+    <div class="objet" data-z="3000" data-nom="Projets" data-ancre="projets"><h2 class="titre"><small>Six projets</small>Mes projets</h2></div>
+    <div data-cartes-profondeur></div>
+    <div class="objet" data-z="13400" data-nom="Compétences" data-ancre="competences"><h2 class="titre"><small>De l'écran au serveur</small>Avec quoi<br>je construis</h2></div>
+    <div data-mots></div>
+    <div class="objet" data-z="22400" data-nom="Sortie" data-ancre="contact">
+      <div class="fin"><h2>Sortie</h2><p>Un projet, un stage, une question ?</p><div class="liens" data-liens></div></div>
+    </div>
+    <div class="jauge" aria-hidden="true"><i data-jauge></i></div>
+    <div class="hud" aria-hidden="true"><span>Profondeur <b data-prof>0000</b> m</span><span data-section>Entrée</span></div>
+  </div>
+</div>
+<script src="commun.js"></script>
+<script>
+{
+const petit = innerWidth < 760;
+const reduit = REDUIT.matches;
+const K = 2.4;
+const camera = document.querySelector("[data-camera]");
+const voyage = document.querySelector("[data-voyage]");
+
+document.querySelector("[data-cartes-profondeur]").outerHTML = PROJETS.map((p, i) =>
+    `<div class="objet" data-z="${4500 + i * 1400}" data-x="${i % 2 ? 0.24 : -0.24}" data-xm="0" data-y="${i % 3 === 1 ? -0.06 : 0.05}" data-nom="Projets">${carte(p, i)}</div>`
+).join("");
+let graine = 7;
+const hasard = () => ((graine = (graine * 16807) % 2147483647) / 2147483647);
+document.querySelector("[data-mots]").outerHTML = COMPETENCES.map((m, i) => {
+    let x, y;
+    do { x = hasard() * 0.9 - 0.45; y = hasard() * 0.7 - 0.35; } while (Math.abs(x) < 0.17 && Math.abs(y) < 0.16);
+    return `<div class="objet" data-z="${14600 + i * 260}" data-x="${x.toFixed(3)}" data-xm="${(x * 0.75).toFixed(3)}" data-y="${y.toFixed(3)}" data-nom="Compétences"><span class="mot${i % 3 ? "" : " mot--c"}">${m}</span></div>`;
+}).join("");
+
+remplir();
+document.querySelectorAll(".objet .carte").forEach((c) => c.classList.add("vu"));
+
+const objets = [...document.querySelectorAll(".objet")].map((el) => ({
+    el, z: +el.dataset.z, x: +(el.dataset.x || 0), xm: +(el.dataset.xm || el.dataset.x || 0), y: +(el.dataset.y || 0), nom: el.dataset.nom, vis: false
+}));
+const zMax = Math.max(...objets.map((o) => o.z));
+const loin = petit ? 1300 : 1800;
+objets.slice().sort((a, b) => b.z - a.z).forEach((o) => camera.insertBefore(o.el, document.querySelector(".jauge")));
+
+objets.forEach((o) => {
+    const a = document.createElement("span");
+    a.className = "ancre";
+    a.style.top = o.z / K + "px";
+    if (o.el.dataset.ancre) a.id = o.el.dataset.ancre;
+    if (o.z === 0) a.id = "haut";
+    voyage.append(a);
+});
+
+const toile = document.querySelector("[data-poussiere]");
+const ctx = toile.getContext("2d");
+const nbE = petit ? 260 : 520;
+const etoiles = Array.from({ length: nbE }, () => ({ x: (Math.random() * 2 - 1) * 1.6, y: (Math.random() * 2 - 1) * 1.6, z: Math.random() * (zMax + 6000) - 3000, c: Math.random() < 0.3 }));
+let L = 0, H = 0, dpr = 1;
+function taille() {
+    L = innerWidth; H = innerHeight;
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    toile.width = L * dpr; toile.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    voyage.style.height = zMax / K + H + "px";
+}
+taille();
+addEventListener("resize", taille);
+
+let px = 0, py = 0, sx = 0, sy = 0;
+addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    px = e.clientX / innerWidth - 0.5;
+    py = e.clientY / innerHeight - 0.5;
+}, { passive: true });
+
+const P = 900;
+const prof = document.querySelector("[data-prof]");
+const nomSection = document.querySelector("[data-section]");
+const jauge = document.querySelector("[data-jauge]");
+let lancement = reduit ? 1 : 0, t0 = 0, lance = reduit, cam = -3200, camAvant = -3200, sectionCourante = "";
+let precedent = performance.now();
+function image(m) {
+    const dt = Math.min(0.05, (m - precedent) / 1000);
+    precedent = m;
+    if (lance && lancement < 1) lancement = Math.min(1, (m - t0) / 2400);
+    const e = 1 - Math.pow(1 - lancement, 4);
+    const cible = scrollY * K - (1 - e) * 3200;
+    cam += (cible - cam) * (lancement < 1 ? 1 : Math.min(1, dt * 9));
+    const vitesse = cam - camAvant;
+    camAvant = cam;
+    sx += (px - sx) * Math.min(1, dt * 3);
+    sy += (py - sy) * Math.min(1, dt * 3);
+    const ox = -sx * 70, oy = -sy * 50;
+
+    let proche = null, dProche = 1e9;
+    for (const o of objets) {
+        const d = o.z - cam;
+        const visible = d > -P * 0.85 && d < loin * 2;
+        if (visible !== o.vis) {
+            o.vis = visible;
+            o.el.style.visibility = visible ? "visible" : "hidden";
+        }
+        if (!visible) continue;
+        let a = d > loin ? 1 - (d - loin) / loin : 1;
+        if (d < 0) a = Math.max(0, 1 + d / (P * 0.6));
+        const x = (L < 760 ? o.xm : o.x) * L + ox, y = o.y * H + oy;
+        o.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${(-d).toFixed(1)}px)`;
+        o.el.style.opacity = Math.max(0, Math.min(1, a)).toFixed(3);
+        if (d > -200 && d < dProche) { dProche = d; proche = o; }
+    }
+    if (proche && proche.nom !== sectionCourante) {
+        sectionCourante = proche.nom;
+        nomSection.textContent = sectionCourante;
+    }
+    prof.textContent = String(Math.max(0, Math.round(cam / 10))).padStart(4, "0");
+    jauge.style.setProperty("--p", Math.max(0, Math.min(1, cam / zMax)).toFixed(3));
+
+    ctx.clearRect(0, 0, L, H);
+    const cx = L / 2 + ox * 0.4, cy = H / 2 + oy * 0.4;
+    const trainee = Math.max(-900, Math.min(900, vitesse * 5));
+    ctx.lineCap = "round";
+    for (const s of etoiles) {
+        let d = s.z - cam;
+        if (d < -P * 0.8) { s.z += zMax + 6000; d = s.z - cam; }
+        if (d > 6000 || d < -P * 0.8) continue;
+        const k = P / (P + d), k2 = P / (P + d + trainee);
+        const X = cx + s.x * L * 0.5 * k, Y = cy + s.y * H * 0.5 * k;
+        const X2 = cx + s.x * L * 0.5 * k2, Y2 = cy + s.y * H * 0.5 * k2;
+        const lum = Math.min(1, (6000 - d) / 3000);
+        ctx.strokeStyle = s.c ? `rgba(244,221,176,${lum})` : `rgba(245,243,238,${lum * 0.7})`;
+        ctx.lineWidth = Math.max(0.6, 1.8 * k);
+        ctx.beginPath();
+        ctx.moveTo(X, Y);
+        ctx.lineTo(X2 + 0.01, Y2);
+        ctx.stroke();
+    }
+    requestAnimationFrame(image);
+}
+requestAnimationFrame(image);
+ouvrir(() => { t0 = performance.now(); lance = true; });
+}
+</script>
+</body>
+</html>

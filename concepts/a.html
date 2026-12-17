@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A · Essaim</title>
+<link rel="stylesheet" href="commun.css">
+<style>
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.voile{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(10,10,11,.75) 100%)}
+.hero{min-height:100svh;display:grid;align-content:end;padding:110px var(--pad) 9svh;position:relative;z-index:1}
+.hero h1{margin:0;font:800 clamp(78px,19vw,250px)/.82 var(--display);text-transform:uppercase}
+.metier{margin:0 0 14px;font:500 14px var(--mono);color:var(--champ)}
+.accroche{margin:26px 0 0;max-width:640px;font:700 clamp(26px,3.6vw,44px)/1.02 var(--display);text-transform:uppercase}
+.accroche em{font-style:normal;color:var(--champ)}
+.indice{margin:28px 0 0;display:flex;align-items:center;gap:12px;font:500 13px var(--mono);color:var(--gris)}
+.indice i{display:block;width:1px;height:38px;background:linear-gradient(var(--champ),transparent);animation:goutte 1.8s var(--sortie) infinite;transform-origin:top}
+@keyframes goutte{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.bloc{position:relative;z-index:1;padding:18svh var(--pad) 10svh;max-width:1440px;margin:0 auto}
+.bloc h2{margin:0 0 44px;font:800 clamp(56px,11vw,150px)/.86 var(--display);text-transform:uppercase}
+.grille{display:grid;gap:clamp(16px,2.4vw,28px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.grille{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1120px){.grille{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.puces{display:flex;flex-wrap:wrap;gap:10px;max-width:980px}
+.puce{padding:12px 18px;border:1px solid var(--trait);background:rgba(10,10,11,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font:600 15px var(--texte);opacity:0;transform:translateY(30px) scale(.9);transition:opacity .7s var(--sortie),transform .9s var(--sortie),border-color .3s,color .3s;transition-delay:calc(var(--i)*35ms)}
+.puce.vu{opacity:1;transform:none}
+.puce:hover{border-color:var(--champ);color:var(--champ)}
+.fin{min-height:100svh;display:grid;align-content:center;justify-items:center;text-align:center;padding:12svh var(--pad);position:relative;z-index:1}
+.fin h2{margin:0;font:800 clamp(90px,22vw,300px)/.8 var(--display);text-transform:uppercase}
+.fin p{margin:18px 0 30px;color:var(--gris)}
+</style>
+</head>
+<body>
+<div class="intro" data-intro><span class="intro__compte" data-compte>000</span><span class="intro__trait" data-trait></span><span class="intro__nom">André Pereira · Portfolio</span></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="voile" aria-hidden="true"></div>
+<header class="entete"><a href="#haut">André Pereira</a><nav><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></nav></header>
+<main>
+  <section class="hero" id="haut" data-forme="1" data-x="0.34" data-xm="0" data-lum="1">
+    <p class="metier anime" style="--d:0">Développeur Full-Stack</p>
+    <h1><span class="ligne"><span style="--d:1">André</span></span><span class="ligne"><span style="--d:2">Pereira</span></span></h1>
+    <p class="accroche anime" style="--d:3">Ça marche ? Je le casse <em>quand&nbsp;même.</em></p>
+    <p class="indice anime" style="--d:4"><i></i>Défilez, l'essaim vous suit</p>
+  </section>
+  <section class="bloc" id="projets" data-forme="2" data-x="0.3" data-xm="0" data-lum="0.55">
+    <h2 class="titre-mots">Mes projets</h2>
+    <div class="grille" data-cartes></div>
+  </section>
+  <section class="bloc" id="competences" data-forme="3" data-x="-0.32" data-xm="0" data-lum="0.7">
+    <h2 class="titre-mots">Avec quoi je construis</h2>
+    <div class="puces" data-puces></div>
+  </section>
+  <section class="fin" id="contact" data-forme="4" data-x="0" data-xm="0" data-lum="1">
+    <h2 class="titre-mots">Sortie</h2>
+    <p>Un projet, un stage, une question ?</p>
+    <div class="liens" data-liens></div>
+  </section>
+</main>
+<script src="commun.js"></script>
+<script>
+{
+const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const petit = innerWidth < 760;
+const canvas = document.getElementById("gl");
+const gl = canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "high-performance" });
+const N = petit ? 9000 : 22000;
+const TAU = Math.PI * 2;
+
+function alea(r) {
+    let x, y, z, d;
+    do { x = Math.random() * 2 - 1; y = Math.random() * 2 - 1; z = Math.random() * 2 - 1; d = x * x + y * y + z * z; } while (d > 1 || d === 0);
+    return [x * r, y * r, z * r];
+}
+
+const formes = [
+    (i) => { const p = alea(1); const k = 7 + Math.random() * 6; return [p[0] * k, p[1] * k, p[2] * k - 2]; },
+    (i) => {
+        const t = (i / N) * TAU;
+        const r = Math.cos(3 * t) + 2.2;
+        const o = alea(0.24);
+        return [r * Math.cos(2 * t) * 0.78 + o[0], r * Math.sin(2 * t) * 0.78 + o[1], -Math.sin(3 * t) * 0.78 + o[2]];
+    },
+    (i) => {
+        if (i % 5 === 0) {
+            const a = Math.random() * TAU, r = 3.1 + Math.random() * 0.12;
+            const x = Math.cos(a) * r, z = Math.sin(a) * r;
+            return [x, z * 0.28, z * 0.96];
+        }
+        const y = 1 - (i / N) * 2, r = Math.sqrt(1 - y * y), a = i * 2.39996;
+        return [Math.cos(a) * r * 2.05, y * 2.05, Math.sin(a) * r * 2.05];
+    },
+    (i) => {
+        const h = (i / N) * 7 - 3.5, a = h * 2.1;
+        if (i % 6 === 0) {
+            const m = Math.random();
+            return [Math.cos(a) * 1.15 * (1 - 2 * m), h, Math.sin(a) * 1.15 * (1 - 2 * m)];
+        }
+        const s = i % 2 ? Math.PI : 0, o = alea(0.09);
+        return [Math.cos(a + s) * 1.15 + o[0], h + o[1], Math.sin(a + s) * 1.15 + o[2]];
+    },
+    (i) => {
+        if (i % 9 === 0) { const o = alea(0.35); return o; }
+        const a = Math.random() * TAU, b = Math.random() * TAU, r = 0.1 + Math.random() * 0.05;
+        return [(2.6 + Math.cos(b) * r) * Math.cos(a), (2.6 + Math.cos(b) * r) * Math.sin(a), Math.sin(b) * r];
+    }
+];
+
+const sommet = `
+attribute vec3 a0, a1, a2, a3, a4;
+attribute vec4 aR;
+uniform float uW[5];
+uniform float uT, uIntro, uEclat, uF, uAsp, uPx, uX;
+uniform mat3 uRot;
+varying float vC, vA;
+void main() {
+    vec3 cible = a1 * uW[1] + a2 * uW[2] + a3 * uW[3] + a4 * uW[4];
+    float k = clamp((uIntro - aR.x * 0.45) / 0.55, 0.0, 1.0);
+    k = 1.0 - pow(1.0 - k, 3.0);
+    vec3 p = mix(a0, cible, k);
+    p += normalize(a0 + 0.001) * uEclat * (0.6 + aR.w * 1.4);
+    p += 0.05 * vec3(sin(uT * 0.9 + aR.w * 40.0), cos(uT * 0.7 + aR.w * 31.0), sin(uT * 0.6 + aR.w * 23.0));
+    p = uRot * p;
+    float z = p.z - 7.5;
+    gl_Position = vec4((p.x * uF) / uAsp - uX * z, p.y * uF, 0.0, -z);
+    gl_PointSize = z < -0.2 ? (1.0 + aR.y * 2.3) * uPx / -z : 0.0;
+    vC = aR.z;
+    vA = 0.35 + 0.65 * k;
+}`;
+const fragment = `
+precision mediump float;
+uniform float uLum;
+varying float vC, vA;
+void main() {
+    float d = length(gl_PointCoord - 0.5);
+    float a = smoothstep(0.5, 0.0, d);
+    vec3 c = mix(vec3(0.957, 0.867, 0.690), vec3(1.0, 0.98, 0.95), step(0.72, vC));
+    gl_FragColor = vec4(c * a * vA * uLum * (vC > 0.97 ? 2.2 : 0.95), 1.0);
+}`;
+
+function shader(type, source) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, source);
+    gl.compileShader(s);
+    return s;
+}
+const prog = gl.createProgram();
+gl.attachShader(prog, shader(gl.VERTEX_SHADER, sommet));
+gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, fragment));
+gl.linkProgram(prog);
+gl.useProgram(prog);
+
+formes.forEach((forme, f) => {
+    const data = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) data.set(forme(i), i * 3);
+    const b = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, "a" + f);
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
+});
+const r = new Float32Array(N * 4);
+for (let i = 0; i < N * 4; i++) r[i] = Math.random();
+const br = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, br);
+gl.bufferData(gl.ARRAY_BUFFER, r, gl.STATIC_DRAW);
+const lr = gl.getAttribLocation(prog, "aR");
+gl.enableVertexAttribArray(lr);
+gl.vertexAttribPointer(lr, 4, gl.FLOAT, false, 0, 0);
+
+const u = {};
+["uW", "uT", "uIntro", "uEclat", "uF", "uAsp", "uPx", "uX", "uRot", "uLum"].forEach((n) => (u[n] = gl.getUniformLocation(prog, n)));
+gl.enable(gl.BLEND);
+gl.blendFunc(gl.ONE, gl.ONE);
+gl.clearColor(0.039, 0.039, 0.043, 1);
+
+let largeur = 0, hauteur = 0;
+function taille() {
+    const dpr = Math.min(devicePixelRatio || 1, petit ? 1.5 : 1.75);
+    largeur = innerWidth; hauteur = innerHeight;
+    canvas.width = Math.round(largeur * dpr);
+    canvas.height = Math.round(hauteur * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform1f(u.uAsp, largeur / hauteur);
+    gl.uniform1f(u.uF, largeur < hauteur ? 1.9 : 2.6);
+    gl.uniform1f(u.uPx, canvas.height * 0.0042 * (petit ? 1.25 : 1));
+    mesurer();
+}
+
+const sections = [...document.querySelectorAll("[data-forme]")];
+let reperes = [];
+function mesurer() {
+    reperes = sections.map((s) => ({
+        c: s.offsetTop + Math.min(s.offsetHeight, innerHeight) / 2,
+        f: +s.dataset.forme,
+        x: +(innerWidth < 900 ? s.dataset.xm : s.dataset.x),
+        l: +s.dataset.lum
+    }));
+}
+
+const lisse = (t) => t * t * (3 - 2 * t);
+let intro = reduit ? 1 : 0, debut = 0, lance = reduit;
+let yaw = 0.4, pitch = 0.15, sx = 0, sy = 0, px = 0, py = 0, x = 0, lum = 1;
+const w = new Float32Array(5);
+
+addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    px = e.clientX / innerWidth - 0.5;
+    py = e.clientY / innerHeight - 0.5;
+}, { passive: true });
+
+let avant = performance.now();
+function image(maintenant) {
+    const dt = Math.min(0.05, (maintenant - avant) / 1000);
+    avant = maintenant;
+    if (lance && intro < 1) intro = Math.min(1, (maintenant - debut) / 2600);
+
+    const centre = scrollY + innerHeight / 2;
+    let a = reperes[0], b = reperes[0], t = 0;
+    for (let i = 0; i < reperes.length - 1; i++) {
+        if (centre >= reperes[i].c && centre < reperes[i + 1].c) {
+            a = reperes[i]; b = reperes[i + 1];
+            t = (centre - a.c) / (b.c - a.c);
+        }
+    }
+    if (centre >= reperes[reperes.length - 1].c) { a = b = reperes[reperes.length - 1]; t = 0; }
+    const m = lisse(Math.min(1, Math.max(0, (t - 0.2) / 0.6)));
+    w.fill(0);
+    w[a.f] += 1 - m;
+    w[b.f] += m;
+    const eclat = Math.sin(m * Math.PI) * 0.9 + (1 - intro) * 0.2;
+    const xc = a.x + (b.x - a.x) * m, lc = a.l + (b.l - a.l) * m;
+    x += (xc - x) * Math.min(1, dt * 4);
+    lum += (lc - lum) * Math.min(1, dt * 4);
+
+    if (!reduit) yaw += dt * 0.12;
+    sx += (px - sx) * Math.min(1, dt * 3);
+    sy += (py - sy) * Math.min(1, dt * 3);
+    const ay = yaw + sx * 0.9 + scrollY * 0.0006, ap = pitch + sy * 0.6;
+    const cy = Math.cos(ay), syy = Math.sin(ay), cp = Math.cos(ap), sp = Math.sin(ap);
+    gl.uniformMatrix3fv(u.uRot, false, [cy, sp * syy, -cp * syy, 0, cp, sp, syy, -sp * cy, cp * cy]);
+    gl.uniform1fv(u.uW, w);
+    gl.uniform1f(u.uT, maintenant / 1000);
+    gl.uniform1f(u.uIntro, intro);
+    gl.uniform1f(u.uEclat, eclat);
+    gl.uniform1f(u.uX, x);
+    gl.uniform1f(u.uLum, lum * (0.4 + 0.6 * Math.min(1, intro * 1.5)));
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.POINTS, 0, N);
+    requestAnimationFrame(image);
+}
+
+remplir();
+taille();
+addEventListener("resize", taille);
+addEventListener("load", mesurer);
+requestAnimationFrame(image);
+ouvrir(() => { debut = performance.now(); lance = true; });
+}
+</script>
+</body>
+</html>

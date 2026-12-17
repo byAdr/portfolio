@@ -25,7 +25,7 @@
     <link rel="preload" href="assets/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/styles.css">
-    <script>document.documentElement.classList.add("js")</script>
+    <script>(function(){var r=document.documentElement;r.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches){r.classList.add("vol");try{if(!sessionStorage.getItem("ouverture"))r.classList.add("ouverture")}catch(e){r.classList.add("ouverture")}}})()</script>
     <script src="js/script.js" defer></script>
     <script type="application/ld+json">
     {
@@ -45,244 +45,130 @@
 <body>
     <a class="evitement" href="#projets">Aller aux projets</a>
 
+    <div class="ouverture-ecran" data-ouverture aria-hidden="true">
+        <span class="ouverture-ecran__compte" data-compte>000</span>
+        <span class="ouverture-ecran__anneau" data-anneau></span>
+        <span class="ouverture-ecran__texte">Mise en orbite</span>
+    </div>
+
     <header class="entete">
         <a class="entete__nom" href="#entree">André Pereira</a>
-        <p class="entete__salle" aria-hidden="true"><span data-salle-courante>A0 · Entrée</span></p>
         <nav class="entete__nav" aria-label="Navigation principale">
             <a href="#projets">Projets</a>
             <a href="#competences">Compétences</a>
             <a href="#profil">Profil</a>
+            <a href="#contact">Contact</a>
         </nav>
     </header>
 
-    <div class="sol" aria-hidden="true"></div>
-    <div class="lumiere" aria-hidden="true"></div>
-    <svg class="fil" aria-hidden="true" focusable="false">
-        <path class="fil__trace" pathLength="1"></path>
-        <g class="fil__fleche est-cachee"><path d="M-8 -5 L8 -5 L0 8 Z"></path></g>
-    </svg>
+    <main class="voyage" data-voyage>
+        <div class="camera" data-camera>
+            <canvas class="poussiere" data-poussiere aria-hidden="true"></canvas>
 
-    <main>
-        <section class="entree" id="entree" data-salle="Entrée" data-fil="gauche" aria-labelledby="titre-entree">
-            <div class="entree__haut">
-                <p class="etiquette">Plan n°01 — Entrée</p>
-            </div>
-            <div class="entree__titre">
-                <p class="entree__metier">Développeur Full-Stack</p>
-                <h1 id="titre-entree" class="entree__nom">
-                    <span class="ligne-masque"><span>André</span></span>
-                    <span class="ligne-masque"><span>Pereira</span></span>
-                </h1>
-            </div>
-            <div class="entree__bas">
-                <div class="entree__texte">
+            <section class="objet objet--entree" id="entree" data-nom="Entrée" aria-labelledby="titre-entree">
+                <div class="entree">
+                    <p class="entree__metier">Développeur Full-Stack</p>
+                    <h1 id="titre-entree" class="entree__nom">André<br>Pereira</h1>
                     <p class="entree__accroche">Ça marche ? Je le casse <em>quand&nbsp;même.</em></p>
                     <p class="entree__intro">Étudiant en BTS SIO, je construis des applications web, des serveurs qui tiennent sous les attaques et des jeux joués des millions de fois.</p>
+                    <p class="entree__indice"><span class="entree__goutte" aria-hidden="true"></span>Faites défiler pour avancer</p>
                 </div>
-                <nav class="portes" aria-label="Contact">
-                    <a class="porte" href="https://www.linkedin.com/in/adr-pereira/" target="_blank" rel="noopener">
-                        <span class="porte__haut"><span class="porte__code">P1</span><svg class="porte__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>
-                        <span class="porte__nom">LinkedIn <span class="porte__fleche" aria-hidden="true">↗</span></span>
-                        <span class="porte__detail">in/adr-pereira</span>
-                    </a>
-                    <a class="porte" href="mailto:andrefilipe.pereira@lyceefulbert.fr">
-                        <span class="porte__haut"><span class="porte__code">P2</span><svg class="porte__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 4h20v16H2z M2 4l10 8 10-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></svg></span>
-                        <span class="porte__nom">Email <span class="porte__fleche" aria-hidden="true">↗</span></span>
-                        <span class="porte__detail">Écrire un message</span>
-                    </a>
-                    <a class="porte" href="https://github.com/byAdr" target="_blank" rel="noopener">
-                        <span class="porte__haut"><span class="porte__code">P3</span><svg class="porte__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
-                        <span class="porte__nom">GitHub <span class="porte__fleche" aria-hidden="true">↗</span></span>
-                        <span class="porte__detail">byAdr</span>
-                    </a>
-                    <a class="porte" href="https://x.com/GoldPlayer_Dev" target="_blank" rel="noopener">
-                        <span class="porte__haut"><span class="porte__code">P4</span><svg class="porte__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></span>
-                        <span class="porte__nom">X <span class="porte__fleche" aria-hidden="true">↗</span></span>
-                        <span class="porte__detail">@GoldPlayer_Dev</span>
-                    </a>
-                </nav>
-            </div>
-        </section>
+            </section>
 
-        <section class="salle projets" id="projets" data-salle="Projets" data-fil="droite" aria-labelledby="titre-projets">
-            <div class="salle__tete">
-                <h2 id="titre-projets" class="salle__titre" data-reveal>Mes<br>projets</h2>
-                <ul class="legende" aria-label="Légende">
-                    <li><span class="legende__a" aria-hidden="true"></span>Aile A · Études</li>
-                    <li><span class="legende__b" aria-hidden="true"></span>Aile B · Jeux</li>
-                </ul>
-            </div>
+            <section class="objet objet--titre" id="projets" data-nom="Projets" aria-labelledby="titre-projets">
+                <h2 id="titre-projets" class="titre"><span class="titre__sur">Six projets, du web au jeu vidéo</span>Mes projets</h2>
+            </section>
 
-            <div class="plan">
-                <article class="piece piece--a piece--spacex" data-reveal>
-                    <button class="piece__ouvrir" type="button" data-dossier="dossier-spacex" aria-haspopup="dialog">
-                        <span class="piece__code">A1 · Nuit de l'Info · 2026</span>
-                        <img class="piece__image" src="assets/media/spacex-orbite.webp" width="1600" height="900" alt="Vue orbitale de Mission SpacEx : la Terre en 3D et ses points de mission" loading="lazy" decoding="async">
-                        <span class="piece__titre">SpacEx</span>
-                        <span class="piece__stack">Three.js · Vite · PHP</span>
-                    </button>
-                </article>
-                <article class="piece piece--a piece--labyrinthe" data-reveal>
-                    <button class="piece__ouvrir" type="button" data-dossier="dossier-labyrinthe" aria-haspopup="dialog">
-                        <span class="piece__code">A2 · BTS SIO · 2025</span>
-                        <img class="piece__image" src="assets/media/labyrinthe.webp" width="972" height="694" alt="Écran de jeu de Sans Issue, avec indices et inventaire" loading="lazy" decoding="async">
-                        <span class="piece__titre">Labyrinthe</span>
-                        <span class="piece__stack">PHP · SQLite</span>
-                    </button>
-                </article>
-                <article class="piece piece--a piece--easternet" data-reveal>
-                    <button class="piece__ouvrir" type="button" data-dossier="dossier-easternet" aria-haspopup="dialog">
-                        <span class="piece__code">A3 · Hackathon cybersécurité · 2026</span>
-                        <img class="piece__image" src="assets/media/easternet-carte.webp" width="1600" height="766" alt="Carte de suivi des livraisons de l'application EasterNet" loading="lazy" decoding="async">
-                        <span class="piece__titre">EasterNet</span>
-                        <span class="piece__stack">PHP · MariaDB · Docker · nginx</span>
-                    </button>
-                </article>
-                <article class="piece piece--b piece--shinobi" data-reveal>
-                    <button class="piece__ouvrir" type="button" data-dossier="dossier-shinobi" aria-haspopup="dialog">
-                        <video class="piece__media" muted loop playsinline preload="none" poster="assets/media/shinobi.webp" aria-hidden="true">
-                            <source src="assets/media/shinobi.mp4" type="video/mp4">
-                        </video>
-                        <span class="piece__plaque"><span class="piece__code">B1 · Roblox · 2025</span><span class="piece__titre">Shinobi Odyssey</span></span>
-                    </button>
-                </article>
-                <article class="piece piece--b piece--scp" data-reveal>
-                    <button class="piece__ouvrir" type="button" data-dossier="dossier-scp" aria-haspopup="dialog">
-                        <video class="piece__media" muted loop playsinline preload="none" poster="assets/media/site43.webp" aria-hidden="true">
-                            <source src="assets/media/site43.mp4" type="video/mp4">
-                        </video>
-                        <span class="piece__plaque"><span class="piece__code">B2 · Roblox · 2023—2024</span><span class="piece__titre">SCP: Site-43</span></span>
-                    </button>
-                </article>
-                <article class="piece piece--b piece--rivals" data-reveal>
-                    <button class="piece__ouvrir" type="button" data-dossier="dossier-rivals" aria-haspopup="dialog">
-                        <video class="piece__media" muted loop playsinline preload="none" poster="assets/media/rivals.webp" aria-hidden="true">
-                            <source src="assets/media/rivals.mp4" type="video/mp4">
-                        </video>
-                        <span class="piece__plaque"><span class="piece__code">B3 · Roblox · depuis 2024</span><span class="piece__titre">Anime Rivals</span></span>
-                    </button>
-                </article>
-            </div>
-        </section>
+            <article class="objet objet--carte" data-nom="Projets">
+                <button class="carte" type="button" data-dossier="dossier-spacex" aria-haspopup="dialog">
+                    <span class="carte__cadre"><img class="carte__media" src="assets/media/spacex-orbite.webp" width="1600" height="900" alt="Vue orbitale de Mission SpacEx : la Terre en 3D et ses points de mission" loading="lazy" decoding="async"></span>
+                    <span class="carte__texte"><span class="carte__code">Nuit de l'Info · 2026</span><span class="carte__titre">SpacEx</span><span class="carte__stack">Three.js · Vite · PHP</span></span>
+                </button>
+            </article>
+            <article class="objet objet--carte" data-nom="Projets">
+                <button class="carte" type="button" data-dossier="dossier-labyrinthe" aria-haspopup="dialog">
+                    <span class="carte__cadre"><img class="carte__media" src="assets/media/labyrinthe.webp" width="972" height="694" alt="Écran de jeu de Sans Issue, avec indices et inventaire" loading="lazy" decoding="async"></span>
+                    <span class="carte__texte"><span class="carte__code">BTS SIO · 2025</span><span class="carte__titre">Labyrinthe</span><span class="carte__stack">PHP · SQLite</span></span>
+                </button>
+            </article>
+            <article class="objet objet--carte" data-nom="Projets">
+                <button class="carte" type="button" data-dossier="dossier-easternet" aria-haspopup="dialog">
+                    <span class="carte__cadre"><img class="carte__media" src="assets/media/easternet-carte.webp" width="1600" height="766" alt="Carte de suivi des livraisons de l'application EasterNet" loading="lazy" decoding="async"></span>
+                    <span class="carte__texte"><span class="carte__code">Hackathon cybersécurité · 2026</span><span class="carte__titre">EasterNet</span><span class="carte__stack">PHP · MariaDB · Docker · nginx</span></span>
+                </button>
+            </article>
+            <article class="objet objet--carte" data-nom="Projets">
+                <button class="carte" type="button" data-dossier="dossier-shinobi" aria-haspopup="dialog">
+                    <span class="carte__cadre"><video class="carte__media" muted loop playsinline preload="none" poster="assets/media/shinobi.webp" width="960" height="540" aria-hidden="true"><source src="assets/media/shinobi.mp4" type="video/mp4"></video></span>
+                    <span class="carte__texte"><span class="carte__code">Roblox · 2025</span><span class="carte__titre">Shinobi Odyssey</span><span class="carte__stack">Lua · Modélisation 3D</span></span>
+                </button>
+            </article>
+            <article class="objet objet--carte" data-nom="Projets">
+                <button class="carte" type="button" data-dossier="dossier-scp" aria-haspopup="dialog">
+                    <span class="carte__cadre"><video class="carte__media" muted loop playsinline preload="none" poster="assets/media/site43.webp" width="960" height="540" aria-hidden="true"><source src="assets/media/site43.mp4" type="video/mp4"></video></span>
+                    <span class="carte__texte"><span class="carte__code">Roblox · 2023 — 2024</span><span class="carte__titre">SCP: Site-43</span><span class="carte__stack">Lua · 3 millions de visites</span></span>
+                </button>
+            </article>
+            <article class="objet objet--carte" data-nom="Projets">
+                <button class="carte" type="button" data-dossier="dossier-rivals" aria-haspopup="dialog">
+                    <span class="carte__cadre"><video class="carte__media" muted loop playsinline preload="none" poster="assets/media/rivals.webp" width="960" height="540" aria-hidden="true"><source src="assets/media/rivals.mp4" type="video/mp4"></video></span>
+                    <span class="carte__texte"><span class="carte__code">Roblox · depuis 2024</span><span class="carte__titre">Anime Rivals</span><span class="carte__stack">QA testing</span></span>
+                </button>
+            </article>
 
-        <section class="salle competences" id="competences" data-salle="Compétences" data-fil="gauche" aria-labelledby="titre-competences">
-            <div class="salle__tete">
-                <h2 id="titre-competences" class="salle__titre" data-reveal>Avec quoi<br>je construis</h2>
-                <p class="salle__chapo">Rangées par usage, de l'écran au serveur. Chaque trait relie deux outils qu'on emploie ensemble en entreprise.</p>
+            <section class="objet objet--titre" id="competences" data-nom="Compétences" aria-labelledby="titre-competences">
+                <h2 id="titre-competences" class="titre"><span class="titre__sur">Rangées par usage, de l'écran au serveur</span>Avec quoi<br>je construis</h2>
+                <p class="legende"><span class="legende__point legende__point--plein" aria-hidden="true"></span>Utilisé dans mes projets <span class="legende__point" aria-hidden="true"></span>Pratiqué en dehors</p>
+            </section>
+
+            <div class="objet objet--groupe" data-nom="Compétences">
+                <div class="groupe"><h3 class="groupe__titre">Interface</h3><ul class="groupe__liste"><li class="utilise">HTML</li><li class="utilise">CSS</li><li class="utilise">JavaScript</li><li class="utilise">Three.js</li><li class="utilise">Vite</li><li class="utilise">Leaflet</li><li>Figma</li></ul></div>
+            </div>
+            <div class="objet objet--groupe" data-nom="Compétences">
+                <div class="groupe"><h3 class="groupe__titre">Langages</h3><ul class="groupe__liste"><li class="utilise">PHP</li><li>Python</li><li>C#</li><li>C++</li></ul></div>
+            </div>
+            <div class="objet objet--groupe" data-nom="Compétences">
+                <div class="groupe"><h3 class="groupe__titre">Données</h3><ul class="groupe__liste"><li class="utilise">SQL</li><li class="utilise">MariaDB</li><li>MySQL</li><li class="utilise">SQLite</li></ul></div>
+            </div>
+            <div class="objet objet--groupe" data-nom="Compétences">
+                <div class="groupe"><h3 class="groupe__titre">Infra &amp; outils</h3><ul class="groupe__liste"><li class="utilise">Docker</li><li class="utilise">nginx</li><li>Apache</li><li class="utilise">Git</li><li>Bash</li><li>PowerShell</li></ul></div>
+            </div>
+            <div class="objet objet--groupe" data-nom="Compétences">
+                <div class="groupe"><h3 class="groupe__titre">Jeu vidéo</h3><ul class="groupe__liste"><li class="utilise">Lua</li><li class="utilise">Roblox Studio</li><li>Blender</li><li class="utilise">QA testing</li></ul></div>
             </div>
 
-            <div class="filtres" role="group" aria-label="Filtrer par projet">
-                <span class="filtres__titre">Voir par projet</span>
-                <button class="filtre" type="button" data-filtre="" aria-pressed="true">Tout</button>
-                <button class="filtre" type="button" data-filtre="Labyrinthe" aria-pressed="false">Labyrinthe</button>
-                <button class="filtre" type="button" data-filtre="EasterNet" aria-pressed="false">EasterNet</button>
-                <button class="filtre" type="button" data-filtre="SpacEx" aria-pressed="false">SpacEx</button>
-                <button class="filtre" type="button" data-filtre="Shinobi Odyssey" aria-pressed="false">Shinobi Odyssey</button>
-                <button class="filtre" type="button" data-filtre="SCP: Site-43" aria-pressed="false">SCP: Site-43</button>
-                <button class="filtre" type="button" data-filtre="Anime Rivals" aria-pressed="false">Anime Rivals</button>
-            </div>
-            <div class="carte" data-carte>
-                <svg class="carte__liens" aria-hidden="true" focusable="false"></svg>
-                <div class="groupe">
-                    <h3 class="groupe__titre"><span>01</span>Interface</h3>
-                    <ul class="groupe__liste">
-                        <li><button class="techno techno--projet" type="button" data-id="html" data-liens="css js php figma" data-projets="Labyrinthe, EasterNet, SpacEx"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">HTML</span></button></li>
-                        <li><button class="techno techno--projet" type="button" data-id="css" data-liens="js figma" data-projets="Labyrinthe, EasterNet, SpacEx"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">CSS</span></button></li>
-                        <li><button class="techno techno--projet" type="button" data-id="js" data-liens="three vite leaflet" data-projets="Labyrinthe, EasterNet, SpacEx"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">JavaScript</span></button></li>
-                        <li><button class="techno techno--projet" type="button" data-id="three" data-liens="vite blender" data-projets="SpacEx"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">Three.js</span></button></li>
-                        <li><button class="techno techno--projet" type="button" data-id="vite" data-liens="" data-projets="SpacEx"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">Vite</span></button></li>
-                        <li><button class="techno techno--projet" type="button" data-id="leaflet" data-liens="" data-projets="EasterNet"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">Leaflet</span></button></li>
-                        <li><button class="techno" type="button" data-id="figma" data-liens=""><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">Figma</span></button></li>
-                    </ul>
-                </div>
-                <div class="groupe">
-                    <h3 class="groupe__titre"><span>02</span>Langages</h3>
-                    <ul class="groupe__liste">
-                        <li><button class="techno techno--projet" type="button" data-id="php" data-liens="sql mariadb mysql sqlite nginx apache" data-projets="Labyrinthe, EasterNet, SpacEx"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">PHP</span></button></li>
-                        <li><button class="techno" type="button" data-id="python" data-liens="sql bash"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">Python</span></button></li>
-                        <li><button class="techno" type="button" data-id="csharp" data-liens="cpp sql powershell"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">C#</span></button></li>
-                        <li><button class="techno" type="button" data-id="cpp" data-liens=""><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">C++</span></button></li>
-                    </ul>
-                </div>
-                <div class="groupe">
-                    <h3 class="groupe__titre"><span>03</span>Données</h3>
-                    <ul class="groupe__liste">
-                        <li><button class="techno techno--projet" type="button" data-id="sql" data-liens="mariadb mysql sqlite" data-projets="EasterNet"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">SQL</span></button></li>
-                        <li><button class="techno techno--projet" type="button" data-id="mariadb" data-liens="mysql docker" data-projets="EasterNet"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">MariaDB</span></button></li>
-                        <li><button class="techno" type="button" data-id="mysql" data-liens=""><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">MySQL</span></button></li>
-                        <li><button class="techno techno--projet" type="button" data-id="sqlite" data-liens="" data-projets="Labyrinthe"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">SQLite</span></button></li>
-                    </ul>
-                </div>
-                <div class="groupe">
-                    <h3 class="groupe__titre"><span>04</span>Infra &amp; outils</h3>
-                    <ul class="groupe__liste">
-                        <li><button class="techno techno--projet" type="button" data-id="docker" data-liens="nginx git bash" data-projets="EasterNet"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">Docker</span></button></li>
-                        <li><button class="techno techno--projet" type="button" data-id="nginx" data-liens="" data-projets="EasterNet"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">nginx</span></button></li>
-                        <li><button class="techno" type="button" data-id="apache" data-liens=""><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">Apache</span></button></li>
-                        <li><button class="techno techno--projet" type="button" data-id="git" data-liens="bash" data-projets="Labyrinthe, EasterNet, SpacEx"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">Git</span></button></li>
-                        <li><button class="techno" type="button" data-id="bash" data-liens="powershell"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">Bash</span></button></li>
-                        <li><button class="techno" type="button" data-id="powershell" data-liens=""><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">PowerShell</span></button></li>
-                    </ul>
-                </div>
-                <div class="groupe">
-                    <h3 class="groupe__titre"><span>05</span>Jeu vidéo</h3>
-                    <ul class="groupe__liste">
-                        <li><button class="techno techno--projet" type="button" data-id="lua" data-liens="roblox" data-projets="Shinobi Odyssey, SCP: Site-43"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">Lua</span></button></li>
-                        <li><button class="techno techno--projet" type="button" data-id="roblox" data-liens="blender qa" data-projets="Shinobi Odyssey, SCP: Site-43, Anime Rivals"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">Roblox Studio</span></button></li>
-                        <li><button class="techno" type="button" data-id="blender" data-liens=""><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">Blender</span></button></li>
-                        <li><button class="techno techno--projet" type="button" data-id="qa" data-liens="" data-projets="Anime Rivals"><span class="techno__point" aria-hidden="true"></span><span class="techno__nom">QA testing</span></button></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="carte__pied">
-                <ul class="carte__legende" aria-label="Légende">
-                    <li><span class="techno__point techno__point--plein" aria-hidden="true"></span>Utilisé dans les projets présentés</li>
-                    <li><span class="techno__point" aria-hidden="true"></span>Pratiqué en dehors</li>
-                </ul>
-                <p class="carte__info" aria-live="polite" data-carte-info>Choisissez un projet, ou survolez une technologie pour voir avec quoi elle travaille.</p>
-            </div>
-        </section>
+            <section class="objet objet--titre" id="profil" data-nom="Profil" aria-labelledby="titre-profil">
+                <h2 id="titre-profil" class="titre"><span class="titre__sur">Le parcours, en remontant le temps</span>Derrière<br>l'écran</h2>
+            </section>
 
-        <section class="salle profil" id="profil" data-salle="Profil" data-fil="droite" aria-labelledby="titre-profil">
-            <div class="salle__tete">
-                <h2 id="titre-profil" class="salle__titre" data-reveal>Derrière<br>l'écran</h2>
+            <div class="objet objet--etape" data-nom="Profil">
+                <div class="etape"><span class="etape__date">2025 — 2027</span><span class="etape__titre">BTS SIO, option SLAM</span><span class="etape__lieu">Lycée Fulbert</span></div>
             </div>
-            <div class="profil__corps">
-                <ol class="parcours" data-reveal aria-label="Parcours">
-                    <li>
-                        <span class="parcours__date">2025 — 2027</span>
-                        <span class="parcours__titre">BTS SIO, option SLAM</span>
-                        <span class="parcours__lieu">Lycée Fulbert</span>
-                    </li>
-                    <li>
-                        <span class="parcours__date">2023 — 2025</span>
-                        <span class="parcours__titre">Baccalauréat STI2D, option SIN</span>
-                        <span class="parcours__lieu">Systèmes d'information et numérique</span>
-                    </li>
-                    <li>
-                        <span class="parcours__date">2019</span>
-                        <span class="parcours__titre">Premiers pas en QA testing</span>
-                        <span class="parcours__lieu">Équipe de bêta-test de Car Crushers 2, sur Roblox</span>
-                    </li>
-                </ol>
+            <div class="objet objet--etape" data-nom="Profil">
+                <div class="etape"><span class="etape__date">2023 — 2025</span><span class="etape__titre">Baccalauréat STI2D, option SIN</span><span class="etape__lieu">Systèmes d'information et numérique</span></div>
             </div>
-        </section>
-    </main>
+            <div class="objet objet--etape" data-nom="Profil">
+                <div class="etape"><span class="etape__date">2019</span><span class="etape__titre">Premiers pas en QA testing</span><span class="etape__lieu">Équipe de bêta-test de Car Crushers 2, sur Roblox</span></div>
+            </div>
 
-    <footer class="sortie" id="sortie" data-salle="Sortie" data-fil="fin" aria-labelledby="titre-sortie">
-        <p class="etiquette">Fin du plan</p>
-        <h2 id="titre-sortie" class="sortie__titre">Sortie<span class="sortie__point" aria-hidden="true"></span></h2>
-        <nav class="sortie__liens" aria-label="Contact, pied de page">
-            <a href="https://www.linkedin.com/in/adr-pereira/" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="mailto:andrefilipe.pereira@lyceefulbert.fr">andrefilipe.pereira@lyceefulbert.fr</a>
-            <a href="https://github.com/byAdr" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://x.com/GoldPlayer_Dev" target="_blank" rel="noopener">X</a>
-        </nav>
-        <div class="sortie__bas">
-            <p>© 2026 André Pereira</p>
-            <a href="#entree">Retour à l'entrée ↑</a>
+            <footer class="objet objet--sortie" id="contact" data-nom="Sortie" aria-labelledby="titre-sortie">
+                <div class="sortie">
+                    <h2 id="titre-sortie" class="sortie__titre">Sortie</h2>
+                    <p class="sortie__texte">Un projet, un stage, une question ? Écrivez-moi.</p>
+                    <nav class="portes" aria-label="Contact">
+                <a class="porte" href="https://www.linkedin.com/in/adr-pereira/" target="_blank" rel="noopener"><svg class="porte__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span class="porte__nom">LinkedIn <span aria-hidden="true">↗</span></span><span class="porte__detail">in/adr-pereira</span></a>
+                <a class="porte" href="mailto:andrefilipe.pereira@lyceefulbert.fr"><svg class="porte__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 4h20v16H2z M2 4l10 8 10-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></svg><span class="porte__nom">Email <span aria-hidden="true">↗</span></span><span class="porte__detail">andrefilipe.pereira@lyceefulbert.fr</span></a>
+                <a class="porte" href="https://github.com/byAdr" target="_blank" rel="noopener"><svg class="porte__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="porte__nom">GitHub <span aria-hidden="true">↗</span></span><span class="porte__detail">byAdr</span></a>
+                <a class="porte" href="https://x.com/GoldPlayer_Dev" target="_blank" rel="noopener"><svg class="porte__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg><span class="porte__nom">X <span aria-hidden="true">↗</span></span><span class="porte__detail">@GoldPlayer_Dev</span></a>
+                    </nav>
+                    <p class="sortie__bas">© 2026 André Pereira · <a href="#entree">Revenir à l'entrée ↑</a></p>
+                </div>
+            </footer>
+
+            <div class="jauge" aria-hidden="true"><i data-jauge></i></div>
+            <div class="hud" aria-hidden="true"><span>Profondeur <b data-profondeur>0000</b> m</span><span data-section>Entrée</span></div>
         </div>
-    </footer>
+    </main>
 
     <dialog class="dossier" id="dossier-easternet" aria-labelledby="titre-easternet">
         <div class="dossier__cadre">
@@ -292,7 +178,7 @@
                 <img src="assets/media/easternet-carte.webp" width="1600" height="766" alt="Carte des fournisseurs et livraisons d'EasterNet" loading="lazy" decoding="async">
             </div>
             <div class="dossier__texte">
-                <p class="etiquette">Aile A · A3 · Hackathon cybersécurité · 2026</p>
+                <p class="etiquette">Hackathon cybersécurité · 2026</p>
                 <h2 id="titre-easternet" class="dossier__titre">EasterNet</h2>
                 <p class="dossier__chapo">Une plateforme web qui fait tourner les activités d'un mystérieux « lapin », tout en résistant aux attaques des autres équipes du hackathon.</p>
                 <p>Chaque équipe héberge et sécurise sa propre infrastructure sur le réseau des salles SIO : serveur applicatif, base de données, serveur de logs. L'environnement est volontairement hostile, des attaques anonymes circulent entre les groupes.</p>
@@ -319,7 +205,7 @@
                 <img src="assets/media/labyrinthe.webp" width="972" height="694" alt="Partie en cours de Sans Issue : indices, position et inventaire de clés" loading="lazy" decoding="async">
             </div>
             <div class="dossier__texte">
-                <p class="etiquette">Aile A · A2 · BTS SIO · 2025—2026</p>
+                <p class="etiquette">BTS SIO · 2025—2026</p>
                 <h2 id="titre-labyrinthe" class="dossier__titre">Sans Issue</h2>
                 <p class="dossier__chapo">Un labyrinthe dynamique en PHP, construit sur une base SQLite, pour le BTS SIO.</p>
                 <p>Le joueur avance avec les boutons de direction, ramasse des clés pour ouvrir les grilles et lit des indices plus ou moins utiles. Bloqué ? Le bouton « Réinitialiser » le replace au départ, mais l'inventaire est perdu.</p>
@@ -347,7 +233,7 @@
                 <img src="assets/media/spacex-namib.webp" width="1600" height="900" alt="Niveau du désert du Namib : camp en 3D et activités de préparation" loading="lazy" decoding="async">
             </div>
             <div class="dossier__texte">
-                <p class="etiquette">Aile A · A1 · Nuit de l'Info · 2026</p>
+                <p class="etiquette">Nuit de l'Info · 2026</p>
                 <h2 id="titre-spacex" class="dossier__titre">Mission SpacEx</h2>
                 <p class="dossier__chapo">Une exploration spatiale interactive en 3D, réalisée en équipe pendant la Nuit de l'Info 2026.</p>
                 <p>Après le briefing de lancement, le vaisseau arrive en orbite autour de la Terre. Le joueur choisit une destination, saute en hyperespace vers l'ISS ou la Lune, puis prépare un raid dans le désert du Namib avant de débloquer la base lunaire.</p>
@@ -376,7 +262,7 @@
                 </video>
             </div>
             <div class="dossier__texte">
-                <p class="etiquette">Aile B · B1 · Roblox · 2025</p>
+                <p class="etiquette">Roblox · 2025</p>
                 <h2 id="titre-shinobi" class="dossier__titre">Shinobi Odyssey</h2>
                 <p class="dossier__chapo">Mon projet de jeu le plus récent, sur Roblox.</p>
                 <h3>Mon rôle</h3>
@@ -396,7 +282,7 @@
                 </video>
             </div>
             <div class="dossier__texte">
-                <p class="etiquette">Aile B · B2 · Roblox · 2023—2024</p>
+                <p class="etiquette">Roblox · 2023—2024</p>
                 <h2 id="titre-scp" class="dossier__titre">SCP: Site-43 | RP FR</h2>
                 <p class="dossier__chapo">Un jeu de rôle francophone sur Roblox, qui a dépassé les 3 millions de connexions.</p>
                 <h3>Mon rôle</h3>
@@ -419,7 +305,7 @@
                 </video>
             </div>
             <div class="dossier__texte">
-                <p class="etiquette">Aile B · B3 · Roblox · depuis 2024</p>
+                <p class="etiquette">Roblox · depuis 2024</p>
                 <h2 id="titre-rivals" class="dossier__titre">Anime Rivals</h2>
                 <p class="dossier__chapo">Un jeu Roblox toujours en développement, sans date de sortie annoncée publiquement.</p>
                 <h3>Mon rôle</h3>
@@ -428,5 +314,6 @@
             </div>
         </div>
     </dialog>
+
 </body>
 </html>

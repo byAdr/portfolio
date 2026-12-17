@@ -1,210 +1,283 @@
-const reduit = window.matchMedia("(prefers-reduced-motion: reduce)");
-const survol = window.matchMedia("(hover: hover) and (pointer: fine)");
+const racine = document.documentElement;
+const reduit = matchMedia("(prefers-reduced-motion: reduce)");
+const survol = matchMedia("(hover: hover) and (pointer: fine)");
+const vol = racine.classList.contains("vol");
 
-const fil = document.querySelector(".fil");
-const trace = fil.querySelector(".fil__trace");
-const fleche = fil.querySelector(".fil__fleche");
-let segments = [];
-let longueurTotale = 0;
-let attente = false;
-let affiche = null;
-
-function positionDocument(element) {
-    const rect = element.getBoundingClientRect();
-    return {
-        haut: rect.top + window.scrollY,
-        bas: rect.bottom + window.scrollY,
-        gauche: rect.left + window.scrollX,
-        droite: rect.right + window.scrollX
-    };
-}
-
-function construireFil() {
-    const salles = [...document.querySelectorAll("[data-fil]")];
-    const hauteur = document.documentElement.scrollHeight;
-    fil.setAttribute("height", hauteur);
-    fil.style.height = `${hauteur}px`;
-    fil.setAttribute("viewBox", `0 0 ${document.documentElement.clientWidth} ${hauteur}`);
-
-    const entete = document.querySelector(".entete").offsetHeight;
-    const points = [];
-    let xPrecedent = null;
-
-    salles.forEach((salle, index) => {
-        const boite = positionDocument(salle);
-        const marge = parseFloat(getComputedStyle(salle).paddingLeft) / 2;
-        const y = index === 0 ? boite.haut + entete + 14 : boite.haut;
-        const cote = salle.dataset.fil;
-
-        if (cote === "fin") {
-            const point = positionDocument(salle.querySelector(".sortie__point"));
-            const xFin = (point.gauche + point.droite) / 2;
-            const yFin = point.haut;
-            points.push([xPrecedent, y], [xFin, y], [xFin, yFin]);
-            return;
-        }
-
-        const x = cote === "droite" ? boite.droite - marge : boite.gauche + marge;
-        if (xPrecedent !== null) {
-            points.push([xPrecedent, y]);
-        }
-        points.push([x, y]);
-        xPrecedent = x;
-    });
-
-    segments = [];
-    longueurTotale = 0;
-    for (let i = 1; i < points.length; i += 1) {
-        const [x1, y1] = points[i - 1];
-        const [x2, y2] = points[i];
-        const longueur = Math.abs(x2 - x1) + Math.abs(y2 - y1);
-        const segment = { x1, y1, x2, y2, longueur, debut: y1, fin: y2 };
-        const precedent = segments.at(-1);
-        if (y1 === y2 && longueur > 0) {
-            const vertical = precedent && precedent.y1 !== precedent.y2 ? precedent : null;
-            const fenetre = Math.min(longueur * 0.6, vertical ? (vertical.y2 - vertical.y1) * 0.7 : window.innerHeight * 0.3);
-            segment.debut = y1 - fenetre;
-            if (vertical) {
-                vertical.fin = segment.debut;
-            }
-        }
-        segments.push(segment);
-        longueurTotale += longueur;
-    }
-
-    trace.setAttribute("d", points.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" "));
-    dessinerFil();
-}
-
-function dessinerFil() {
-    attente = false;
-    if (!longueurTotale) {
-        return;
-    }
-    if (reduit.matches) {
-        fil.style.setProperty("--fil-reste", 0);
-        fleche.classList.add("est-cachee");
-        return;
-    }
-    const enBas = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
-    const cible = enBas ? Infinity : window.scrollY + window.innerHeight * 0.78;
-    let parcouru = 0;
-    for (const segment of segments) {
-        const duree = Math.max(1, segment.fin - segment.debut);
-        const part = Math.min(1, Math.max(0, (cible - segment.debut) / duree));
-        parcouru += segment.longueur * part;
-        if (part < 1) {
-            break;
-        }
-    }
-    affiche = affiche === null ? parcouru : affiche + (parcouru - affiche) * 0.2;
-    if (Math.abs(parcouru - affiche) < 0.5) {
-        affiche = parcouru;
-    } else {
-        demanderDessin();
-    }
-    const reste = Math.max(0, 1 - affiche / longueurTotale);
-    fil.style.setProperty("--fil-reste", reste.toFixed(4));
-    placerFleche(affiche, reste === 0);
-}
-
-function placerFleche(distance, finie) {
-    fleche.classList.toggle("est-cachee", finie);
-    if (finie) {
-        return;
-    }
-    let restant = distance;
-    let segment = segments[0];
-    for (segment of segments) {
-        if (restant <= segment.longueur) {
-            break;
-        }
-        restant -= segment.longueur;
-    }
-    const part = segment.longueur ? Math.min(1, restant / segment.longueur) : 0;
-    const x = segment.x1 + (segment.x2 - segment.x1) * part;
-    const y = segment.y1 + (segment.y2 - segment.y1) * part;
-    let angle = 0;
-    if (segment.y1 === segment.y2) {
-        angle = segment.x2 > segment.x1 ? -90 : 90;
-    }
-    fleche.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${angle})`);
-}
-
-function demanderDessin() {
-    if (!attente) {
-        attente = true;
-        requestAnimationFrame(dessinerFil);
-    }
-}
-
-let minuterie;
-function planifierConstruction() {
-    clearTimeout(minuterie);
-    minuterie = setTimeout(construireFil, 120);
-}
-
-construireFil();
-document.fonts.ready.then(construireFil);
-window.addEventListener("load", construireFil);
-window.addEventListener("scroll", demanderDessin, { passive: true });
-window.addEventListener("resize", planifierConstruction);
-new ResizeObserver(planifierConstruction).observe(document.body);
-reduit.addEventListener("change", construireFil);
-
-const salleCourante = document.querySelector("[data-salle-courante]");
+const voyage = document.querySelector("[data-voyage]");
+const camera = document.querySelector("[data-camera]");
 const liensNav = [...document.querySelectorAll(".entete__nav a")];
-const observateurSalles = new IntersectionObserver((entrees) => {
-    entrees.forEach((entree) => {
-        if (!entree.isIntersecting) {
-            return;
-        }
-        salleCourante.textContent = entree.target.dataset.salle;
-        liensNav.forEach((lien) => {
-            const actif = lien.getAttribute("href") === `#${entree.target.id}`;
-            if (actif) {
-                lien.setAttribute("aria-current", "true");
-            } else {
-                lien.removeAttribute("aria-current");
-            }
-        });
-    });
-}, { rootMargin: "-45% 0px -50% 0px" });
-document.querySelectorAll("[data-salle]").forEach((salle) => observateurSalles.observe(salle));
 
-const observateurApparition = new IntersectionObserver((entrees) => {
-    entrees.forEach((entree) => {
-        if (entree.isIntersecting) {
-            entree.target.classList.add("est-visible");
-            observateurApparition.unobserve(entree.target);
-        }
-    });
-}, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-document.querySelectorAll("[data-reveal]").forEach((element) => observateurApparition.observe(element));
+const K = 2.4;
+const P = 900;
+const ECARTS = { entree: 0, titre: 2800, carte: 1400, groupe: 1300, etape: 1250, sortie: 2800 };
+const DECALAGES = {
+    carte: (i) => [i % 2 ? 0.24 : -0.24, i % 3 === 1 ? -0.05 : 0.04],
+    groupe: (i) => [i % 2 ? -0.2 : 0.2, i % 2 ? 0.04 : -0.04],
+    etape: (i) => [i % 2 ? 0.18 : -0.18, 0]
+};
+
+const objets = [];
+let z = 0;
+const compteurs = {};
+document.querySelectorAll(".objet").forEach((el) => {
+    const type = [...el.classList].find((c) => c.startsWith("objet--")).slice(7);
+    compteurs[type] = (compteurs[type] || 0) + 1;
+    z += ECARTS[type];
+    const [x, y] = DECALAGES[type] ? DECALAGES[type](compteurs[type] - 1) : [0, 0];
+    objets.push({ el, type, z, x, y, nom: el.dataset.nom, vu: false, d: 1e9, video: el.querySelector("video") });
+});
+const zMax = z;
 
 function lire(video) {
-    if (reduit.matches) {
-        return;
-    }
+    if (reduit.matches) return;
     const promesse = video.play();
-    if (promesse) {
-        promesse.catch(() => {});
-    }
+    if (promesse) promesse.catch(() => {});
 }
 
-document.querySelectorAll(".piece--b .piece__ouvrir").forEach((bouton) => {
-    const video = bouton.querySelector("video");
-    const demarrer = () => {
-        if (survol.matches) {
-            lire(video);
-        }
-    };
-    const arreter = () => video.pause();
-    bouton.addEventListener("pointerenter", demarrer);
-    bouton.addEventListener("pointerleave", arreter);
-    bouton.addEventListener("focus", demarrer);
-    bouton.addEventListener("blur", arreter);
+function positionDe(element) {
+    const objet = objets.find((o) => o.el === element || o.el.contains(element));
+    return objet ? objet.z / K : 0;
+}
+
+function aller(element, doux) {
+    if (!vol) {
+        element.scrollIntoView({ behavior: doux && !reduit.matches ? "smooth" : "auto" });
+        return;
+    }
+    scrollTo({ top: positionDe(element), behavior: doux ? "smooth" : "auto" });
+}
+
+document.addEventListener("click", (evenement) => {
+    const lien = evenement.target.closest('a[href^="#"]');
+    if (!lien) return;
+    const cible = document.getElementById(lien.getAttribute("href").slice(1));
+    if (!cible) return;
+    evenement.preventDefault();
+    aller(cible, true);
+    history.replaceState(null, "", lien.getAttribute("href"));
 });
+
+if (vol) {
+    objets.forEach((o) => {
+        const ancre = document.createElement("span");
+        ancre.className = "ancre";
+        ancre.style.top = `${o.z / K}px`;
+        voyage.append(ancre);
+    });
+    objets.forEach((o, i) => (o.el.style.zIndex = String(objets.length - i)));
+
+    camera.addEventListener("focusin", (evenement) => {
+        const objet = objets.find((o) => o.el.contains(evenement.target));
+        if (objet && Math.abs(objet.d) > 40) scrollTo({ top: objet.z / K, behavior: "auto" });
+    });
+
+    const toile = document.querySelector("[data-poussiere]");
+    const ctx = toile.getContext("2d");
+    const profondeur = document.querySelector("[data-profondeur]");
+    const nomSection = document.querySelector("[data-section]");
+    const jauge = document.querySelector("[data-jauge]");
+
+    let L = 0, H = 0, petit = false, loin = 1800;
+    let etoiles = [];
+    function taille() {
+        L = innerWidth;
+        H = innerHeight;
+        petit = L < 760;
+        loin = petit ? 1300 : 1800;
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        toile.width = Math.round(L * dpr);
+        toile.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        voyage.style.height = `${zMax / K + H}px`;
+        const nombre = petit ? 240 : 480;
+        if (etoiles.length !== nombre) {
+            etoiles = Array.from({ length: nombre }, () => ({
+                x: (Math.random() * 2 - 1) * 1.6,
+                y: (Math.random() * 2 - 1) * 1.6,
+                z: Math.random() * (zMax + 6000) - 3000,
+                c: Math.random() < 0.3
+            }));
+        }
+        force = true;
+    }
+
+    let px = 0, py = 0, sx = 0, sy = 0;
+    addEventListener("pointermove", (evenement) => {
+        if (evenement.pointerType !== "mouse") return;
+        px = evenement.clientX / innerWidth - 0.5;
+        py = evenement.clientY / innerHeight - 0.5;
+    }, { passive: true });
+
+    const ouverture = racine.classList.contains("ouverture");
+    let lancement = 0, debut = 0, lance = false, force = true;
+    let cam = -3200, camAvant = -3200, sxAvant = 9, syAvant = 9;
+    let section = "", lienActif = null, precedent = performance.now();
+
+    function image(maintenant) {
+        const dt = Math.min(0.05, (maintenant - precedent) / 1000);
+        precedent = maintenant;
+        if (lance && lancement < 1) lancement = Math.min(1, (maintenant - debut) / (ouverture ? 2400 : 1500));
+        const e = 1 - Math.pow(1 - lancement, 4);
+        const cible = scrollY * K - (1 - e) * 3200;
+        cam += (cible - cam) * (lancement < 1 ? 1 : Math.min(1, dt * 9));
+        const vitesse = cam - camAvant;
+        camAvant = cam;
+        sx += (px - sx) * Math.min(1, dt * 3);
+        sy += (py - sy) * Math.min(1, dt * 3);
+        const ox = petit ? 0 : -sx * 70, oy = petit ? 0 : -sy * 50;
+
+        if (force || Math.abs(vitesse) > 0.02 || Math.abs(sx - sxAvant) > 0.0004 || Math.abs(sy - syAvant) > 0.0004) {
+            force = false;
+            sxAvant = sx;
+            syAvant = sy;
+            let proche = null, dProche = 1e9;
+            for (const o of objets) {
+                const d = o.z - cam;
+                o.d = d;
+                const visible = d > -P * 0.85 && d < loin * 2;
+                if (visible !== o.vu) {
+                    o.vu = visible;
+                    if (!visible) {
+                        o.el.style.opacity = "0";
+                        o.el.style.pointerEvents = "none";
+                        if (o.video) o.video.pause();
+                    }
+                }
+                if (!visible) continue;
+                let alpha = d > 600 ? Math.pow(Math.max(0, 1 - (d - 600) / loin), 2) : 1;
+                if (d < 0) alpha = 1 + d / (P * 0.6);
+                const x = (petit ? 0 : o.x * L) + ox;
+                const y = (petit ? o.y * 0.5 : o.y) * H + oy;
+                o.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${(-d).toFixed(1)}px) translate(-50%,-50%)`;
+                o.el.style.opacity = Math.max(0, Math.min(1, alpha)).toFixed(3);
+                o.el.style.pointerEvents = d > -60 && d < 500 ? "auto" : "none";
+                if (o.video) {
+                    if (d > -250 && d < 700) {
+                        if (o.video.paused) lire(o.video);
+                    } else if (!o.video.paused) {
+                        o.video.pause();
+                    }
+                }
+                if (d > -200 && d < dProche) {
+                    dProche = d;
+                    proche = o;
+                }
+            }
+            if (proche && proche.nom !== section) {
+                section = proche.nom;
+                nomSection.textContent = section;
+                if (lienActif) lienActif.removeAttribute("aria-current");
+                lienActif = liensNav.find((a) => a.textContent === section || (section === "Sortie" && a.textContent === "Contact")) || null;
+                if (lienActif) lienActif.setAttribute("aria-current", "true");
+            }
+            profondeur.textContent = String(Math.max(0, Math.round(cam / 10))).padStart(4, "0");
+            jauge.style.setProperty("--p", Math.max(0, Math.min(1, cam / zMax)).toFixed(3));
+        }
+
+        ctx.clearRect(0, 0, L, H);
+        const cx = L / 2 + ox * 0.4, cy = H / 2 + oy * 0.4;
+        const derive = maintenant * 0.04;
+        const trainee = Math.max(-900, Math.min(900, vitesse * 5)) + 6;
+        const tour = zMax + 6000;
+        ctx.lineCap = "round";
+        for (const s of etoiles) {
+            let d = ((s.z - derive - cam + 3000) % tour + tour) % tour - 3000;
+            if (d > 6000 || d < -P * 0.8) continue;
+            const k = P / (P + d), k2 = P / (P + d + trainee);
+            const lum = Math.min(1, (6000 - d) / 3000);
+            ctx.strokeStyle = s.c ? `rgba(244,221,176,${lum.toFixed(2)})` : `rgba(245,243,238,${(lum * 0.7).toFixed(2)})`;
+            ctx.lineWidth = Math.max(0.6, 1.8 * k);
+            ctx.beginPath();
+            ctx.moveTo(cx + s.x * L * 0.5 * k, cy + s.y * H * 0.5 * k);
+            ctx.lineTo(cx + s.x * L * 0.5 * k2 + 0.01, cy + s.y * H * 0.5 * k2);
+            ctx.stroke();
+        }
+        requestAnimationFrame(image);
+    }
+
+    function partir() {
+        debut = performance.now();
+        lance = true;
+    }
+
+    taille();
+    addEventListener("resize", taille);
+    if (location.hash) {
+        const cible = document.getElementById(location.hash.slice(1));
+        if (cible) scrollTo(0, positionDe(cible));
+    }
+    requestAnimationFrame(image);
+
+    const ecran = document.querySelector("[data-ouverture]");
+    if (ouverture) {
+        try { sessionStorage.setItem("ouverture", "1"); } catch (erreur) {}
+        const compte = ecran.querySelector("[data-compte]");
+        const anneau = ecran.querySelector("[data-anneau]");
+        let fini = false, t0 = 0;
+        const finir = () => {
+            if (fini) return;
+            fini = true;
+            compte.textContent = "100";
+            ecran.classList.add("sort");
+            racine.classList.remove("ouverture");
+            partir();
+            setTimeout(() => ecran.remove(), 1200);
+        };
+        const pas = (maintenant) => {
+            if (fini) return;
+            const t = Math.min(1, (maintenant - t0) / 1150), e = 1 - Math.pow(1 - t, 3);
+            compte.textContent = String(Math.round(e * 100)).padStart(3, "0");
+            anneau.style.setProperty("--p", e.toFixed(3));
+            if (t < 1) requestAnimationFrame(pas);
+            else setTimeout(finir, 140);
+        };
+        ecran.addEventListener("click", finir);
+        addEventListener("keydown", finir, { once: true });
+        const go = () => { t0 = performance.now(); requestAnimationFrame(pas); };
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+        else go();
+    } else {
+        ecran.remove();
+        partir();
+    }
+} else {
+    document.querySelector("[data-ouverture]").remove();
+}
+
+let cibleInclinee = null, ex = 0, ey = 0, attente = false;
+function incliner() {
+    attente = false;
+    if (!cibleInclinee) return;
+    const boite = cibleInclinee.getBoundingClientRect();
+    const x = (ex - boite.left) / boite.width, y = (ey - boite.top) / boite.height;
+    cibleInclinee.style.setProperty("--ry", `${((x - 0.5) * 12).toFixed(2)}deg`);
+    cibleInclinee.style.setProperty("--rx", `${((0.5 - y) * 10).toFixed(2)}deg`);
+    cibleInclinee.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
+    cibleInclinee.style.setProperty("--gy", `${(y * 100).toFixed(1)}%`);
+}
+document.addEventListener("pointermove", (evenement) => {
+    if (!survol.matches || reduit.matches) return;
+    const carte = evenement.target.closest ? evenement.target.closest(".carte") : null;
+    if (cibleInclinee && carte !== cibleInclinee) {
+        cibleInclinee.style.removeProperty("--rx");
+        cibleInclinee.style.removeProperty("--ry");
+    }
+    cibleInclinee = carte;
+    ex = evenement.clientX;
+    ey = evenement.clientY;
+    if (carte && !attente) {
+        attente = true;
+        requestAnimationFrame(incliner);
+    }
+}, { passive: true });
+
+if (!vol) {
+    document.querySelectorAll(".carte video").forEach((video) => {
+        const carte = video.closest(".carte");
+        carte.addEventListener("pointerenter", () => { if (survol.matches) lire(video); });
+        carte.addEventListener("pointerleave", () => video.pause());
+    });
+}
 
 function transition(changement) {
     if (!document.startViewTransition || reduit.matches) {
@@ -227,7 +300,7 @@ function basculer(depuis, vers, changement) {
 
 document.querySelectorAll("[data-dossier]").forEach((bouton) => {
     const dossier = document.getElementById(bouton.dataset.dossier);
-    const source = bouton.querySelector(".piece__image, .piece__media");
+    const source = bouton.querySelector(".carte__media");
     const cible = dossier.querySelector(".dossier__media > *");
     [...dossier.querySelector(".dossier__texte").children].forEach((element, index) => {
         element.style.setProperty("--i", index);
@@ -242,14 +315,10 @@ document.querySelectorAll("[data-dossier]").forEach((bouton) => {
     });
 
     const fermer = () => {
-        if (dossier.open) {
-            basculer(cible, source, () => dossier.close());
-        }
+        if (dossier.open) basculer(cible, source, () => dossier.close());
     };
     dossier.addEventListener("click", (evenement) => {
-        if (evenement.target === dossier || evenement.target.closest("[data-fermer]")) {
-            fermer();
-        }
+        if (evenement.target === dossier || evenement.target.closest("[data-fermer]")) fermer();
     });
     dossier.addEventListener("cancel", (evenement) => {
         evenement.preventDefault();
@@ -258,193 +327,4 @@ document.querySelectorAll("[data-dossier]").forEach((bouton) => {
     dossier.addEventListener("close", () => {
         dossier.querySelectorAll("video").forEach((video) => video.pause());
     });
-
-    const media = dossier.querySelector(".dossier__media");
-    media.addEventListener("pointermove", (evenement) => {
-        if (!survol.matches || reduit.matches) {
-            return;
-        }
-        const boite = media.getBoundingClientRect();
-        const x = (evenement.clientX - boite.left) / boite.width - 0.5;
-        const y = (evenement.clientY - boite.top) / boite.height - 0.5;
-        media.querySelectorAll("img, video").forEach((element) => {
-            element.style.setProperty("--ry", `${(x * 10).toFixed(2)}deg`);
-            element.style.setProperty("--rx", `${(-y * 8).toFixed(2)}deg`);
-        });
-    });
-    media.addEventListener("pointerleave", () => {
-        media.querySelectorAll("img, video").forEach((element) => {
-            element.style.removeProperty("--ry");
-            element.style.removeProperty("--rx");
-        });
-    });
 });
-
-const carte = document.querySelector("[data-carte]");
-const infoCarte = document.querySelector("[data-carte-info]");
-const texteCarte = infoCarte.textContent;
-const traces = carte.querySelector(".carte__liens");
-const technos = [...carte.querySelectorAll(".techno")].map((element) => ({
-    element,
-    id: element.dataset.id,
-    nom: element.querySelector(".techno__nom").textContent,
-    colonne: [...carte.querySelectorAll(".groupe")].indexOf(element.closest(".groupe")),
-    projets: element.dataset.projets ? element.dataset.projets.split(", ") : [],
-    voisins: new Set()
-}));
-const parId = new Map(technos.map((techno) => [techno.id, techno]));
-const liens = [];
-technos.forEach((techno) => {
-    techno.element.dataset.liens.split(" ").filter(Boolean).forEach((id) => {
-        const autre = parId.get(id);
-        techno.voisins.add(autre);
-        autre.voisins.add(techno);
-        const trace = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        traces.append(trace);
-        liens.push({ a: techno, b: autre, trace });
-    });
-});
-
-let filtre = "";
-let foyer = null;
-let choisi = null;
-
-function tracerLiens() {
-    if (getComputedStyle(traces).display === "none") {
-        return;
-    }
-    const origine = carte.getBoundingClientRect();
-    liens.forEach(({ a, b, trace }) => {
-        const [gauche, droite] = a.colonne <= b.colonne ? [a, b] : [b, a];
-        const boiteG = gauche.element.getBoundingClientRect();
-        const boiteD = droite.element.getBoundingClientRect();
-        const yG = boiteG.top + boiteG.height / 2 - origine.top;
-        const yD = boiteD.top + boiteD.height / 2 - origine.top;
-        const xD = boiteD.left + 5 - origine.left;
-        if (gauche.colonne === droite.colonne) {
-            const xG = boiteG.left + 5 - origine.left;
-            const courbe = 18 + Math.abs(yD - yG) * 0.18;
-            trace.setAttribute("d", `M${xG} ${yG}C${xG - courbe} ${yG} ${xD - courbe} ${yD} ${xD} ${yD}`);
-            return;
-        }
-        const xG = boiteG.right - origine.left;
-        const milieu = (xD - xG) / 2;
-        trace.setAttribute("d", `M${xG} ${yG}C${xG + milieu} ${yG} ${xD - milieu} ${yD} ${xD} ${yD}`);
-    });
-}
-
-function liste(noms) {
-    return noms.length > 1 ? `${noms.slice(0, -1).join(", ")} et ${noms.at(-1)}` : noms[0];
-}
-
-function appliquer() {
-    let allumes = null;
-    let texte = texteCarte;
-    if (foyer) {
-        allumes = new Set([foyer, ...foyer.voisins]);
-        const voisins = [...foyer.voisins].map((techno) => techno.nom);
-        texte = `<strong>${foyer.nom}</strong>`;
-        texte += voisins.length ? ` se combine avec ${liste(voisins)}.` : ".";
-        texte += foyer.projets.length ? ` Utilisé dans ${liste(foyer.projets)}.` : " Pratiqué en dehors des projets présentés.";
-    } else if (filtre) {
-        allumes = new Set(technos.filter((techno) => techno.projets.includes(filtre)));
-        texte = `<strong>${filtre}</strong> : ${liste([...allumes].map((techno) => techno.nom))}.`;
-    }
-    carte.classList.toggle("a-un-foyer", Boolean(allumes));
-    technos.forEach((techno) => {
-        techno.element.classList.toggle("est-allume", Boolean(allumes && allumes.has(techno)));
-        techno.element.classList.toggle("est-foyer", techno === foyer);
-        techno.element.classList.toggle("est-choisi", techno === choisi);
-        techno.element.setAttribute("aria-pressed", String(techno === choisi));
-    });
-    liens.forEach(({ a, b, trace }) => {
-        const allume = allumes && (foyer ? a === foyer || b === foyer : allumes.has(a) && allumes.has(b));
-        trace.classList.toggle("est-allume", Boolean(allume));
-    });
-    infoCarte.innerHTML = texte;
-}
-
-technos.forEach((techno) => {
-    const { element } = techno;
-    element.addEventListener("pointerenter", () => {
-        if (survol.matches) {
-            foyer = techno;
-            appliquer();
-        }
-    });
-    element.addEventListener("pointerleave", () => {
-        if (survol.matches) {
-            foyer = choisi;
-            appliquer();
-        }
-    });
-    element.addEventListener("focus", () => {
-        foyer = techno;
-        appliquer();
-    });
-    element.addEventListener("blur", () => {
-        foyer = choisi;
-        appliquer();
-    });
-    element.addEventListener("click", () => {
-        choisi = choisi === techno ? null : techno;
-        foyer = choisi;
-        appliquer();
-    });
-});
-
-document.querySelectorAll("[data-filtre]").forEach((bouton, _, boutons) => {
-    bouton.addEventListener("click", () => {
-        boutons.forEach((autre) => autre.setAttribute("aria-pressed", String(autre === bouton)));
-        filtre = bouton.dataset.filtre;
-        choisi = null;
-        foyer = null;
-        appliquer();
-    });
-});
-
-new ResizeObserver(tracerLiens).observe(carte);
-document.fonts.ready.then(tracerLiens);
-appliquer();
-
-const racine = document.documentElement.style;
-let lumiereX = window.innerWidth * 0.7;
-let lumiereY = window.innerHeight * 0.3;
-let visee = [lumiereX, lumiereY];
-let lumiereAttente = false;
-
-function eclairerSol() {
-    lumiereAttente = false;
-    if (!survol.matches) {
-        visee = [window.innerWidth * (0.5 + Math.sin(window.scrollY / 500) * 0.3), window.innerHeight * 0.35];
-    }
-    const lissage = reduit.matches ? 1 : 0.12;
-    lumiereX += (visee[0] - lumiereX) * lissage;
-    lumiereY += (visee[1] - lumiereY) * lissage;
-    const dx = lumiereX / window.innerWidth - 0.5;
-    const dy = lumiereY / window.innerHeight - 0.5;
-    racine.setProperty("--lx", `${lumiereX.toFixed(0)}px`);
-    racine.setProperty("--ly", `${lumiereY.toFixed(0)}px`);
-    racine.setProperty("--ox", `${(-dx * 60).toFixed(1)}px`);
-    racine.setProperty("--oy", `${(12 - dy * 60).toFixed(1)}px`);
-    if (Math.abs(visee[0] - lumiereX) > 0.5 || Math.abs(visee[1] - lumiereY) > 0.5) {
-        demanderLumiere();
-    }
-}
-
-function demanderLumiere() {
-    if (!lumiereAttente) {
-        lumiereAttente = true;
-        requestAnimationFrame(eclairerSol);
-    }
-}
-
-window.addEventListener("pointermove", (evenement) => {
-    if (survol.matches && evenement.pointerType === "mouse") {
-        visee = [evenement.clientX, evenement.clientY];
-        demanderLumiere();
-    }
-}, { passive: true });
-window.addEventListener("scroll", demanderLumiere, { passive: true });
-window.addEventListener("resize", demanderLumiere);
-eclairerSol();

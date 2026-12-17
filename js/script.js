@@ -32,7 +32,7 @@ function construireFil() {
 
     salles.forEach((salle, index) => {
         const boite = positionDocument(salle);
-        const marge = parseFloat(getComputedStyle(salle).paddingLeft) / 2;
+        const marge = parseFloat(getComputedStyle(salle).paddingLeft) / 2 * (salle.currentCSSZoom || 1);
         const y = index === 0 ? boite.haut + entete + 14 : boite.haut;
         const cote = salle.dataset.fil;
 
@@ -314,15 +314,20 @@ function tracerLiens() {
         return;
     }
     const origine = carte.getBoundingClientRect();
+    traces.setAttribute("viewBox", `0 0 ${origine.width} ${origine.height}`);
+    const centre = (techno) => {
+        const point = techno.element.querySelector(".techno__point").getBoundingClientRect();
+        return point.left + point.width / 2 - origine.left;
+    };
     liens.forEach(({ a, b, trace }) => {
         const [gauche, droite] = a.colonne <= b.colonne ? [a, b] : [b, a];
         const boiteG = gauche.element.getBoundingClientRect();
         const boiteD = droite.element.getBoundingClientRect();
         const yG = boiteG.top + boiteG.height / 2 - origine.top;
         const yD = boiteD.top + boiteD.height / 2 - origine.top;
-        const xD = boiteD.left + 5 - origine.left;
+        const xD = centre(droite);
         if (gauche.colonne === droite.colonne) {
-            const xG = boiteG.left + 5 - origine.left;
+            const xG = centre(gauche);
             const courbe = 18 + Math.abs(yD - yG) * 0.18;
             trace.setAttribute("d", `M${xG} ${yG}C${xG - courbe} ${yG} ${xD - courbe} ${yD} ${xD} ${yD}`);
             return;
